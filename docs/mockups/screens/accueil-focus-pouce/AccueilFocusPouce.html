@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil — Focus Pouce — ISTQB v4.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Truculenta:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-[393px] mx-auto flex flex-col justify-between bg-light-background dark:bg-dark-background">
+
+    <!-- En-tête : emplacement logo + bascule thème -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-11 h-9 rounded-sm border-2 border-dashed border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LOGO</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md leading-none">ISTQB v4.0</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fondation QCM</span>
+        </div>
+      </div>
+
+      <button
+        id="theme-toggle"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Basculer le thème clair ou sombre"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press"
+      >
+        <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-sm flex flex-col justify-between gap-gutter-md">
+
+      <!-- Bandeau compact des indicateurs en haut -->
+      <section aria-label="Indicateurs du jour" class="grid grid-cols-3 gap-gutter-sm">
+        <div class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">local_fire_department</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums leading-none">7 j</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Série</span>
+          </div>
+        </div>
+
+        <div class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">ac_unit</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums leading-none">2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gels</span>
+          </div>
+        </div>
+
+        <a href="#erreurs" class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums leading-none">5</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Erreurs</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Carte centrale Hero : Anneau quotidien + bouton Continuer intégré -->
+      <section aria-label="Session en cours">
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="p-gutter-lg rounded-lg border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shadow-[4px_4px_0px_#1E1410] dark:shadow-[4px_4px_0px_#F7DDD6] flex flex-col items-center gap-gutter-md"
+        >
+          <div class="w-full flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Objectif du jour</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">6 questions restantes</span>
+          </div>
+
+          <div class="relative w-32 h-32 flex items-center justify-center">
+            <svg class="w-32 h-32 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" class="text-light-surface-variant dark:text-dark-surface-variant" />
+              <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="79.17" class="text-light-secondary dark:text-dark-secondary" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums leading-none">14/20</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">70 %</span>
+            </div>
+          </div>
+
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            class="w-full px-gutter-lg py-gutter-md rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-[3px_3px_0px_#1E1410] dark:shadow-[3px_3px_0px_#F7DDD6] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform duration-press ease-press flex items-center justify-between"
+          >
+            <div class="flex flex-col items-start">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md leading-tight">Continuer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-90">Ch. 4 · Conception · Q15</span>
+            </div>
+            <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Dock compact des 6 autres modes (3x2 pilules tactiles) -->
+      <section aria-label="Autres modes" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Accès rapide aux modes</span>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex flex-col items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers_clear</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Vider la pile</span>
+          </button>
+
+          <button type="button" class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex flex-col items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">assignment</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Examen blanc</span>
+          </button>
+
+          <button type="button" class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex flex-col items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">school</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Entraînement</span>
+          </button>
+
+          <button type="button" class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex flex-col items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">timer</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Défi</span>
+          </button>
+
+          <button type="button" class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex flex-col items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">bolt</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Express</span>
+          </button>
+
+          <button type="button" class="p-gutter-sm rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex flex-col items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">style</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Flashcards</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barre de navigation basse sobre -->
+    <nav aria-label="Navigation principale" class="border-t-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-4 gap-gutter-xs">
+        <li>
+          <a href="#accueil" aria-current="page" class="flex flex-col items-center justify-center py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Accueil</span>
+          </a>
+        </li>
+        <li>
+          <a href="#modes" class="flex flex-col items-center justify-center py-gutter-xs rounded-sm border-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Modes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#progres" class="flex flex-col items-center justify-center py-gutter-xs rounded-sm border-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Progrès</span>
+          </a>
+        </li>
+        <li>
+          <a href="#parametres" class="flex flex-col items-center justify-center py-gutter-xs rounded-sm border-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Paramètres</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      if (!btn || !icon) return;
+      btn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+    })();
+  </script>
+</body>
+</html>

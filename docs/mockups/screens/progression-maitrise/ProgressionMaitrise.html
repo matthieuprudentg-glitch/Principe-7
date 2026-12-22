@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progression et Maîtrise — ISTQB v4.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Truculenta:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-[393px] mx-auto flex flex-col justify-between bg-light-background dark:bg-dark-background">
+
+    <!-- En-tête + Indicateur Prêt pour l'examen -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-xs flex items-center justify-between gap-gutter-sm">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg leading-none">Maîtrise</h1>
+
+      <div class="px-gutter-sm py-gutter-xs rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Prêt pour l'examen : 78 %</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-xs flex flex-col justify-between gap-gutter-sm">
+
+      <!-- Les 6 chapitres avec badges Or, Argent, Bronze -->
+      <section aria-label="Maîtrise par chapitre" class="p-gutter-sm rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container shadow-[3px_3px_0px_#1E1410] dark:shadow-[3px_3px_0px_#F7DDD6] flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md">6 chapitres</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Paliers : Bronze · Argent · Or</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <div class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Ch.1 Fondamentaux</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm border border-light-ink dark:border-dark-ink bg-gold text-light-ink">Or</span>
+          </div>
+
+          <div class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Ch.2 Cycle de vie</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm border border-light-ink dark:border-dark-ink bg-silver text-light-on-primary">Argent</span>
+          </div>
+
+          <div class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Ch.3 Test statique</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm border border-light-ink dark:border-dark-ink bg-silver text-light-on-primary">Argent</span>
+          </div>
+
+          <div class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Ch.4 Techniques</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm border border-light-ink dark:border-dark-ink bg-bronze text-light-on-primary">Bronze</span>
+          </div>
+
+          <div class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Ch.5 Gestion</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm border border-light-ink dark:border-dark-ink bg-bronze text-light-on-primary">Bronze</span>
+          </div>
+
+          <div class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Ch.6 Outils</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm border border-light-ink dark:border-dark-ink bg-gold text-light-ink">Or</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mosaïque compacte de 64 cases (objectifs d'apprentissage) -->
+      <section aria-label="64 objectifs d'apprentissage" class="p-gutter-sm rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container shadow-[3px_3px_0px_#1E1410] dark:shadow-[3px_3px_0px_#F7DDD6] flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md">64 objectifs (LO)</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">42 acquis · 14 en cours · 8 à revoir</span>
+        </div>
+        <div id="lo-mosaic" class="grid grid-cols-16 gap-1" style="grid-template-columns: repeat(16, minmax(0, 1fr));"></div>
+      </section>
+
+      <!-- Encart 3 points faibles et 3 points forts + session ciblée -->
+      <section aria-label="Points forts et points faibles" class="p-gutter-md rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container shadow-[3px_3px_0px_#1E1410] dark:shadow-[3px_3px_0px_#F7DDD6] flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-light-error dark:text-dark-error">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_down</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3 points faibles</span>
+            </div>
+            <ul class="flex flex-col gap-1">
+              <li data-design-text-token="body-sm" class="font-body text-body-sm">4.2.2 Tables de décision</li>
+              <li data-design-text-token="body-sm" class="font-body text-body-sm">5.1.4 Pyramide de tests</li>
+              <li data-design-text-token="body-sm" class="font-body text-body-sm">2.3.1 Tests statiques</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-light-secondary dark:text-dark-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3 points forts</span>
+            </div>
+            <ul class="flex flex-col gap-1">
+              <li data-design-text-token="body-sm" class="font-body text-body-sm">1.1.1 Objectifs du test</li>
+              <li data-design-text-token="body-sm" class="font-body text-body-sm">1.3.1 Sept principes</li>
+              <li data-design-text-token="body-sm" class="font-body text-body-sm">6.1.1 Catégories d'outils</li>
+            </ul>
+          </div>
+        </div>
+
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="w-full py-gutter-sm px-gutter-md rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press flex items-center justify-center gap-gutter-xs"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">target</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Lancer une session ciblée</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Barre de navigation basse sobre (identique à l'accueil) -->
+    <nav aria-label="Navigation principale" class="border-t-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-4 gap-gutter-xs">
+        <li>
+          <a href="#accueil" class="flex flex-col items-center justify-center py-gutter-xs rounded-sm border-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Accueil</span>
+          </a>
+        </li>
+        <li>
+          <a href="#modes" class="flex flex-col items-center justify-center py-gutter-xs rounded-sm border-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Modes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#progres" aria-current="page" class="flex flex-col items-center justify-center py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Progrès</span>
+          </a>
+        </li>
+        <li>
+          <a href="#parametres" class="flex flex-col items-center justify-center py-gutter-xs rounded-sm border-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Paramètres</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('lo-mosaic');
+      if (!grid) return;
+      // 64 cases : 42 acquises (teal), 14 en cours (ambre), 8 à revoir (erreur)
+      var states = [];
+      for (var i = 0; i < 64; i++) {
+        if (i < 42) states.push('bg-light-secondary dark:bg-dark-secondary');
+        else if (i < 56) states.push('bg-light-tertiary-container dark:bg-dark-tertiary-container');
+        else states.push('bg-light-error dark:bg-dark-error');
+      }
+      states.forEach(function (cls, idx) {
+        var cell = document.createElement('div');
+        cell.className = 'h-4 rounded-[3px] border border-light-ink dark:border-dark-ink ' + cls;
+        cell.setAttribute('title', 'Objectif ' + (idx + 1));
+        grid.appendChild(cell);
+      });
+    })();
+  </script>
+</body>
+</html>

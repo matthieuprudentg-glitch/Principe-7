@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Centralized design tokens derived from Google Stitch project 13805346893604150479
+ * ("ISTQB Flash & Quiz PWA"). Colors are intentionally centralized here so they
+ * can be updated in one place later without touching any component.
+ */
+:root {
+  --ink: #1e1410;
+  --primary: #9b2f00;
+  --on-primary: #ffffff;
+  --primary-container: #c2410c;
+  --on-primary-container: #ffece7;
+  --secondary: #006a63;
+  --on-secondary: #ffffff;
+  --secondary-container: #99efe5;
+  --on-secondary-container: #004e48;
+  --tertiary: #8c3d00;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #f5c396;
+  --on-tertiary-container: #4a1e00;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --background: #fff8f6;
+  --on-background: #261814;
+  --surface-lowest: #ffffff;
+  --surface-low: #fff1ed;
+  --surface: #ffe9e3;
+  --surface-high: #fce3db;
+  --surface-variant: #ffdbd0;
+  --on-surface: #261814;
+  --on-surface-variant: #59413a;
+  --outline: #8d7168;
+  --outline-variant: #e1bfb5;
+  --gold: #d97706;
+  --silver: #64748b;
+  --bronze: #9a3412;
+  --shadow-color: #1e1410;
+}
+
+.dark {
+  --ink: #f7ddd6;
+  --primary: #ffb59d;
+  --on-primary: #5d1800;
+  --primary-container: #c2410c;
+  --on-primary-container: #ffece7;
+  --secondary: #80d5cb;
+  --on-secondary: #003733;
+  --secondary-container: #005852;
+  --on-secondary-container: #9af0e5;
+  --tertiary: #ffb68e;
+  --on-tertiary: #532200;
+  --tertiary-container: #7c3804;
+  --on-tertiary-container: #ffece4;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --background: #1d100c;
+  --on-background: #f7ddd6;
+  --surface-lowest: #170b08;
+  --surface-low: #261814;
+  --surface: #2a1c18;
+  --surface-high: #352722;
+  --surface-variant: #59413a;
+  --on-surface: #f7ddd6;
+  --on-surface-variant: #e1bfb5;
+  --outline: #a88a81;
+  --outline-variant: #59413a;
+  --gold: #f59e0b;
+  --silver: #94a3b8;
+  --bronze: #ea580c;
+  --shadow-color: #f7ddd6;
+}
+
+@theme {
+  --font-display: "Boogaloo", system-ui, sans-serif;
+  --font-headline: "Boogaloo", system-ui, sans-serif;
+  --font-title: "Truculenta", system-ui, sans-serif;
+  --font-body: "Truculenta", system-ui, sans-serif;
+  --font-label: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--background);
+  color: var(--on-background);
+  font-family: var(--font-body);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cartoon tactile surfaces matching Stitch */
+.comic-card {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+}
+
+.comic-card-sm {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+.comic-card-lg {
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0px var(--shadow-color);
+}
+
+.comic-btn {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.comic-btn-sm {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+
+.comic-btn-sm:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+/* Disable animations when user toggles them off or prefers reduced motion */
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

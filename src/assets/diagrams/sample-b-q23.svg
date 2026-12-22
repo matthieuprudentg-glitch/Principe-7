@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E1410"/>
+    </marker>
+  </defs>
+  <rect width="640" height="240" fill="#FFFFFF"/>
+
+  <!-- START -->
+  <ellipse cx="86" cy="120" rx="48" ry="30" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="86" y="125" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#1E1410">START</text>
+
+  <!-- NOT FULL -->
+  <ellipse cx="300" cy="120" rx="50" ry="32" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="300" y="116" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">NOT</text>
+  <text x="300" y="134" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">FULL</text>
+
+  <!-- FULL -->
+  <ellipse cx="546" cy="120" rx="48" ry="30" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="546" y="125" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#1E1410">FULL</text>
+
+  <!-- START -> NOT FULL -->
+  <line x1="134" y1="120" x2="248" y2="120" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="191" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1E1410">Add / N := 1</text>
+
+  <!-- NOT FULL top self-loop -->
+  <path d="M 284 89 C 288 30, 312 30, 316 89" fill="none" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="300" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1E1410">Add [N &lt; 2] / N := N + 1</text>
+
+  <!-- NOT FULL bottom self-loop -->
+  <path d="M 284 151 C 288 210, 312 210, 316 151" fill="none" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="300" y="228" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1E1410">Remove [N &gt; 0] / N := N - 1</text>
+
+  <!-- NOT FULL -> FULL -->
+  <path d="M 340 98 Q 425 56 510 98" fill="none" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="425" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1E1410">Add [N = 2] / N := N + 1</text>
+
+  <!-- FULL -> NOT FULL -->
+  <path d="M 510 142 Q 425 184 340 142" fill="none" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="425" y="182" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1E1410">Remove / N := N - 1</text>
+</svg>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question QCM — ISTQB v4.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Truculenta:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-[393px] mx-auto px-page-margin py-gutter-md flex flex-col justify-between gap-gutter-sm bg-light-background dark:bg-dark-background">
+
+    <!-- En-tête : barre de progression fine + métadonnées + FR/EN + Signaler -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button
+          type="button"
+          aria-label="Quitter la session"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+
+        <!-- Barre de progression fine -->
+        <div class="flex-1 h-3 rounded-full border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="12" aria-valuemin="1" aria-valuemax="40">
+          <div class="h-full w-[30%] bg-light-primary dark:bg-dark-primary"></div>
+        </div>
+
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">12/40</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ch. 4 · 4.2.2 · K3</span>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press"
+          >
+            <span id="lang-label" data-design-text-token="label-sm" class="font-label text-label-sm">FR / EN</span>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Signaler cette question"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Zone centrale d'énoncé avec adaptation automatique de taille -->
+    <main class="flex-1 flex flex-col justify-center">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        id="question-card"
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="p-gutter-md rounded-lg border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shadow-[4px_4px_0px_#1E1410] dark:shadow-[4px_4px_0px_#F7DDD6] flex flex-col gap-gutter-sm"
+      >
+        <p id="question-text" data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+          Une table de décision régit la remise d'un abonnement selon le statut et l'ancienneté. Quelle règle produit exactement 15 % de remise ?
+        </p>
+
+        <!-- Petit tableau intégré (exemple d'énoncé dense) -->
+        <div class="rounded-sm border-2 border-light-ink dark:border-dark-ink overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container dark:bg-dark-surface-container-high border-b-2 border-light-ink dark:border-dark-ink">
+              <tr>
+                <th data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs">Condition</th>
+                <th data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">R1</th>
+                <th data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">R2</th>
+                <th data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">R3</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr>
+                <td data-design-text-token="body-sm" class="font-body text-body-sm px-gutter-sm py-gutter-xs">Membre actif</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">V</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">V</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">F</td>
+              </tr>
+              <tr>
+                <td data-design-text-token="body-sm" class="font-body text-body-sm px-gutter-sm py-gutter-xs">Ancienneté &gt; 2 ans</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">V</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">F</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">V</td>
+              </tr>
+              <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs">Remise</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">20 %</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">15 %</td>
+                <td data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs text-center">5 %</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bas : 4 boutons de réponse + bouton d'action en 1 clic pour rayer -->
+    <section aria-label="Options de réponse" class="flex flex-col gap-gutter-sm">
+      <div class="option-row flex items-stretch gap-gutter-xs">
+        <button type="button" class="option-btn flex-1 px-gutter-md py-gutter-sm rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press flex items-center gap-gutter-sm text-left">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container dark:bg-dark-surface-container">A</span>
+          <span data-design-text-token="body-md" class="option-text font-body text-body-md">Membre inactif avec ancienneté &gt; 2 ans</span>
+        </button>
+        <button type="button" aria-label="Rayer l'option A" class="strike-btn inline-flex items-center justify-center w-11 rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">strikethrough_s</span>
+        </button>
+      </div>
+
+      <div class="option-row flex items-stretch gap-gutter-xs">
+        <button type="button" class="option-btn flex-1 px-gutter-md py-gutter-sm rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press flex items-center gap-gutter-sm text-left">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container dark:bg-dark-surface-container">B</span>
+          <span data-design-text-token="body-md" class="option-text font-body text-body-md">Membre actif avec ancienneté ≤ 2 ans</span>
+        </button>
+        <button type="button" aria-label="Rayer l'option B" class="strike-btn inline-flex items-center justify-center w-11 rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">strikethrough_s</span>
+        </button>
+      </div>
+
+      <div class="option-row flex items-stretch gap-gutter-xs">
+        <button type="button" class="option-btn flex-1 px-gutter-md py-gutter-sm rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press flex items-center gap-gutter-sm text-left">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container dark:bg-dark-surface-container">C</span>
+          <span data-design-text-token="body-md" class="option-text font-body text-body-md">Membre actif avec ancienneté &gt; 2 ans</span>
+        </button>
+        <button type="button" aria-label="Rayer l'option C" class="strike-btn inline-flex items-center justify-center w-11 rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">strikethrough_s</span>
+        </button>
+      </div>
+
+      <div class="option-row flex items-stretch gap-gutter-xs">
+        <button type="button" class="option-btn flex-1 px-gutter-md py-gutter-sm rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press flex items-center gap-gutter-sm text-left">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container dark:bg-dark-surface-container">D</span>
+          <span data-design-text-token="body-md" class="option-text font-body text-body-md">Membre inactif avec ancienneté ≤ 2 ans</span>
+        </button>
+        <button type="button" aria-label="Rayer l'option D" class="strike-btn inline-flex items-center justify-center w-11 rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">strikethrough_s</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var strikeBtns = document.querySelectorAll('.strike-btn');
+      strikeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('.option-row');
+          var text = row.querySelector('.option-text');
+          var optBtn = row.querySelector('.option-btn');
+          var isStruck = text.classList.toggle('line-through');
+          optBtn.classList.toggle('opacity-50', isStruck);
+        });
+      });
+
+      var langBtn = document.getElementById('lang-toggle');
+      var qText = document.getElementById('question-text');
+      var isEn = false;
+      if (langBtn && qText) {
+        langBtn.addEventListener('click', function () {
+          isEn = !isEn;
+          qText.textContent = isEn
+            ? 'A decision table governs a subscription discount based on status and tenure. Which rule produces exactly a 15% discount?'
+            : "Une table de décision régit la remise d'un abonnement selon le statut et l'ancienneté. Quelle règle produit exactement 15 % de remise ?";
+          if (qText.textContent.length > 140) {
+            qText.classList.replace('text-body-md', 'text-body-sm');
+          } else {
+            qText.classList.replace('text-body-sm', 'text-body-md');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

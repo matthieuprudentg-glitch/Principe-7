@@ -1,0 +1,975 @@
+[
+  {
+    "id": "kw-coverage",
+    "chapitre": 1,
+    "terme": { "fr": "Couverture", "en": "Coverage" },
+    "definition": {
+      "fr": "Degré auquel des éléments de couverture spécifiés sont exercés par une suite de tests, exprimé en pourcentage.",
+      "en": "The degree to which specified coverage items are exercised by a test suite, expressed as a percentage."
+    },
+    "source": { "type": "glossaire", "section": "1.4.4", "page": 20, "reference": "Syllabus v4.0.1 Sec. 1.4.4 / Glossaire ISTQB" }
+  },
+  {
+    "id": "kw-debugging",
+    "chapitre": 1,
+    "terme": { "fr": "Débogage", "en": "Debugging" },
+    "definition": {
+      "fr": "Activité distincte du test visant à trouver les causes d'une défaillance (défauts), les analyser et les éliminer.",
+      "en": "The process of finding, analyzing, and removing the causes of failures (defects) in a component or system."
+    },
+    "source": { "type": "syllabus", "section": "1.1.2", "page": 16, "reference": "Syllabus v4.0.1 Sec. 1.1.2 p. 16" }
+  },
+  {
+    "id": "kw-defect",
+    "chapitre": 1,
+    "terme": { "fr": "Défaut", "en": "Defect" },
+    "definition": {
+      "fr": "Imperfection ou déficience dans un produit d'activité (documentation, code, script) qui ne satisfait pas à ses exigences ou spécifications.",
+      "en": "An imperfection or deficiency in a work product where it does not meet its requirements or specifications."
+    },
+    "source": { "type": "syllabus", "section": "1.2.3", "page": 17, "reference": "Syllabus v4.0.1 Sec. 1.2.3 p. 17" }
+  },
+  {
+    "id": "kw-error",
+    "chapitre": 1,
+    "terme": { "fr": "Erreur", "en": "Error" },
+    "definition": {
+      "fr": "Action humaine qui produit un résultat incorrect et peut introduire un défaut dans un produit d'activité.",
+      "en": "A human action that produces an incorrect result and may introduce a defect in a work product."
+    },
+    "source": { "type": "syllabus", "section": "1.2.3", "page": 17, "reference": "Syllabus v4.0.1 Sec. 1.2.3 p. 17" }
+  },
+  {
+    "id": "kw-failure",
+    "chapitre": 1,
+    "terme": { "fr": "Défaillance", "en": "Failure" },
+    "definition": {
+      "fr": "Événement dans lequel un composant ou système n'exécute pas une fonction requise dans les limites spécifiées.",
+      "en": "An event in which a component or system does not perform a required function within specified limits."
+    },
+    "source": { "type": "syllabus", "section": "1.2.3", "page": 17, "reference": "Syllabus v4.0.1 Sec. 1.2.3 p. 17" }
+  },
+  {
+    "id": "kw-quality",
+    "chapitre": 1,
+    "terme": { "fr": "Qualité", "en": "Quality" },
+    "definition": {
+      "fr": "Degré auquel un composant ou système satisfait aux besoins exprimés et implicites de ses parties prenantes.",
+      "en": "The degree to which a work product satisfies stated and implied needs of its various stakeholders."
+    },
+    "source": { "type": "glossaire", "section": "1.1", "page": 15, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 1.1" }
+  },
+  {
+    "id": "kw-quality-assurance",
+    "chapitre": 1,
+    "terme": { "fr": "Assurance qualité", "en": "Quality assurance" },
+    "definition": {
+      "fr": "Approche préventive orientée processus qui vise à mettre en place et améliorer les processus pour obtenir un bon produit.",
+      "en": "A process-oriented, preventive approach focused on implementing and improving processes to generate a good product."
+    },
+    "source": { "type": "syllabus", "section": "1.2.2", "page": 17, "reference": "Syllabus v4.0.1 Sec. 1.2.2 p. 17" }
+  },
+  {
+    "id": "kw-root-cause",
+    "chapitre": 1,
+    "terme": { "fr": "Cause racine", "en": "Root cause" },
+    "definition": {
+      "fr": "Raison fondamentale à l'origine d'un problème (par exemple une situation conduisant à une erreur humaine).",
+      "en": "A fundamental reason for the occurrence of a problem (e.g., a situation that leads to an error)."
+    },
+    "source": { "type": "syllabus", "section": "1.2.3", "page": 17, "reference": "Syllabus v4.0.1 Sec. 1.2.3 p. 17" }
+  },
+  {
+    "id": "kw-test-analysis",
+    "chapitre": 1,
+    "terme": { "fr": "Analyse de test", "en": "Test analysis" },
+    "definition": {
+      "fr": "Activité qui analyse les bases de test pour identifier les fonctionnalités testables et définir les conditions de test (« quoi tester ? »).",
+      "en": "Activity analyzing the test basis to identify testable features and define prioritized test conditions ('what to test?')."
+    },
+    "source": { "type": "syllabus", "section": "1.4.1", "page": 19, "reference": "Syllabus v4.0.1 Sec. 1.4.1 p. 19" }
+  },
+  {
+    "id": "kw-test-basis",
+    "chapitre": 1,
+    "terme": { "fr": "Base de test", "en": "Test basis" },
+    "definition": {
+      "fr": "Ensemble des connaissances et produits d'activité servant de fondement à l'analyse et à la conception des tests.",
+      "en": "The body of knowledge used as the basis for test analysis and design."
+    },
+    "source": { "type": "glossaire", "section": "1.4.1", "page": 19, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 1.4.1" }
+  },
+  {
+    "id": "kw-test-case",
+    "chapitre": 1,
+    "terme": { "fr": "Cas de test", "en": "Test case" },
+    "definition": {
+      "fr": "Ensemble de préconditions, entrées, actions, résultats attendus et postconditions élaboré à partir de conditions de test.",
+      "en": "A set of preconditions, inputs, actions, expected results, and postconditions developed based on test conditions."
+    },
+    "source": { "type": "glossaire", "section": "1.4.1", "page": 19, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 1.4.1" }
+  },
+  {
+    "id": "kw-test-completion",
+    "chapitre": 1,
+    "terme": { "fr": "Clôture des tests", "en": "Test completion" },
+    "definition": {
+      "fr": "Activité aux jalons du projet qui collecte les données, archive le testware utile, tire les leçons apprises et produit le rapport de clôture.",
+      "en": "Activity at project milestones collecting test data, archiving useful testware, documenting lessons learned, and creating the test completion report."
+    },
+    "source": { "type": "syllabus", "section": "1.4.1", "page": 19, "reference": "Syllabus v4.0.1 Sec. 1.4.1 p. 19" }
+  },
+  {
+    "id": "kw-test-condition",
+    "chapitre": 1,
+    "terme": { "fr": "Condition de test", "en": "Test condition" },
+    "definition": {
+      "fr": "Aspect testable d'un composant ou système identifié comme base pour les tests.",
+      "en": "A testable aspect of a component or system identified as a basis for testing."
+    },
+    "source": { "type": "glossaire", "section": "1.4.1", "page": 19, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 1.4.1" }
+  },
+  {
+    "id": "kw-test-control",
+    "chapitre": 1,
+    "terme": { "fr": "Contrôle des tests", "en": "Test control" },
+    "definition": {
+      "fr": "Activité consistant à prendre les actions correctives nécessaires pour atteindre les objectifs de test à partir du pilotage.",
+      "en": "Activity taking necessary corrective actions to meet test objectives based on test monitoring information."
+    },
+    "source": { "type": "syllabus", "section": "1.4.1", "page": 19, "reference": "Syllabus v4.0.1 Sec. 1.4.1 p. 19" }
+  },
+  {
+    "id": "kw-test-data",
+    "chapitre": 1,
+    "terme": { "fr": "Données de test", "en": "Test data" },
+    "definition": {
+      "fr": "Données créées ou sélectionnées pour satisfaire les préconditions d'exécution et les entrées nécessaires aux cas de test.",
+      "en": "Data needed for test execution, created or acquired to satisfy test case inputs and preconditions."
+    },
+    "source": { "type": "glossaire", "section": "1.4.3", "page": 20, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 1.4.3" }
+  },
+  {
+    "id": "kw-test-design",
+    "chapitre": 1,
+    "terme": { "fr": "Conception des tests", "en": "Test design" },
+    "definition": {
+      "fr": "Activité élaborant les conditions de test en cas de test, éléments de couverture et besoins en données et environnement (« comment tester ? »).",
+      "en": "Activity elaborating test conditions into test cases, coverage items, and test data/environment requirements ('how to test?')."
+    },
+    "source": { "type": "syllabus", "section": "1.4.1", "page": 19, "reference": "Syllabus v4.0.1 Sec. 1.4.1 p. 19" }
+  },
+  {
+    "id": "kw-test-execution",
+    "chapitre": 1,
+    "terme": { "fr": "Exécution des tests", "en": "Test execution" },
+    "definition": {
+      "fr": "Activité consistant à exécuter les tests selon le calendrier, comparer résultats obtenus et attendus, journaliser et analyser les anomalies.",
+      "en": "Activity running tests per schedule, comparing actual with expected results, logging results, and analyzing anomalies."
+    },
+    "source": { "type": "syllabus", "section": "1.4.1", "page": 19, "reference": "Syllabus v4.0.1 Sec. 1.4.1 p. 19" }
+  },
+  {
+    "id": "kw-test-implementation",
+    "chapitre": 1,
+    "terme": { "fr": "Implémentation des tests", "en": "Test implementation" },
+    "definition": {
+      "fr": "Activité créant ou acquérant le testware nécessaire à l'exécution (procédures, scripts, suites, données, calendrier, environnement).",
+      "en": "Activity creating or acquiring testware needed for execution (test procedures, scripts, suites, data, schedule, environment)."
+    },
+    "source": { "type": "syllabus", "section": "1.4.1", "page": 19, "reference": "Syllabus v4.0.1 Sec. 1.4.1 p. 19" }
+  },
+  {
+    "id": "kw-test-monitoring",
+    "chapitre": 1,
+    "terme": { "fr": "Pilotage des tests", "en": "Test monitoring" },
+    "definition": {
+      "fr": "Vérification continue de toutes les activités de test et comparaison de l'avancement réel par rapport au plan de test.",
+      "en": "Ongoing checking of all test activities and comparison of actual progress against the test plan."
+    },
+    "source": { "type": "syllabus", "section": "1.4.1", "page": 19, "reference": "Syllabus v4.0.1 Sec. 1.4.1 p. 19" }
+  },
+  {
+    "id": "kw-test-object",
+    "chapitre": 1,
+    "terme": { "fr": "Objet de test", "en": "Test object" },
+    "definition": {
+      "fr": "Produit d'activité logiciel (composant, système, spécification, code) soumis au test.",
+      "en": "The work product to be tested."
+    },
+    "source": { "type": "syllabus", "section": "1.1", "page": 15, "reference": "Syllabus v4.0.1 Sec. 1.1 p. 15" }
+  },
+  {
+    "id": "kw-test-objective",
+    "chapitre": 1,
+    "terme": { "fr": "Objectif de test", "en": "Test objective" },
+    "definition": {
+      "fr": "Finalité ou raison d'être de la conception et de l'exécution d'un test (ex. trouver des défauts, réduire les risques, valider).",
+      "en": "The purpose for testing (e.g., finding defects, reducing risk, verifying requirements, building confidence)."
+    },
+    "source": { "type": "syllabus", "section": "1.1.1", "page": 15, "reference": "Syllabus v4.0.1 Sec. 1.1.1 p. 15" }
+  },
+  {
+    "id": "kw-test-planning",
+    "chapitre": 1,
+    "terme": { "fr": "Planification des tests", "en": "Test planning" },
+    "definition": {
+      "fr": "Activité définissant les objectifs de test et sélectionnant l'approche la plus adaptée dans les contraintes du contexte.",
+      "en": "Activity defining test objectives and selecting an approach that best achieves them within context constraints."
+    },
+    "source": { "type": "syllabus", "section": "1.4.1", "page": 18, "reference": "Syllabus v4.0.1 Sec. 1.4.1 p. 18" }
+  },
+  {
+    "id": "kw-test-procedure",
+    "chapitre": 1,
+    "terme": { "fr": "Procédure de test", "en": "Test procedure" },
+    "definition": {
+      "fr": "Séquence ordonnée de cas de test à exécuter ainsi que les actions requises pour les lancer.",
+      "en": "A sequence of test cases in execution order, and any associated actions required to set up preconditions and wrap up."
+    },
+    "source": { "type": "glossaire", "section": "1.4.1", "page": 19, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 1.4.1" }
+  },
+  {
+    "id": "kw-test-process",
+    "chapitre": 1,
+    "terme": { "fr": "Processus de test", "en": "Test process" },
+    "definition": {
+      "fr": "Ensemble d'activités de test interdépendantes (planification, pilotage, contrôle, analyse, conception, implémentation, exécution, clôture) adaptées au contexte.",
+      "en": "The set of interrelated test activities tailored to a given context to achieve test objectives."
+    },
+    "source": { "type": "syllabus", "section": "1.4", "page": 18, "reference": "Syllabus v4.0.1 Sec. 1.4 p. 18 (ajout v4.0.1)" },
+    "v401_ajout": true
+  },
+  {
+    "id": "kw-test-result",
+    "chapitre": 1,
+    "terme": { "fr": "Résultat de test", "en": "Test result" },
+    "definition": {
+      "fr": "Conséquence ou issu d'exécution d'un test (succès, échec, bloqué) comparant le résultat obtenu au résultat attendu.",
+      "en": "The consequence or outcome of the execution of a test."
+    },
+    "source": { "type": "glossaire", "section": "1.4.1", "page": 19, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 1.4.1" }
+  },
+  {
+    "id": "kw-testing",
+    "chapitre": 1,
+    "terme": { "fr": "Test", "en": "Testing" },
+    "definition": {
+      "fr": "Ensemble d'activités visant à découvrir des défauts et évaluer la qualité des produits d'activité logiciels.",
+      "en": "A set of activities to discover defects and evaluate the quality of software work products."
+    },
+    "source": { "type": "syllabus", "section": "1.1", "page": 15, "reference": "Syllabus v4.0.1 Sec. 1.1 p. 15" }
+  },
+  {
+    "id": "kw-testware",
+    "chapitre": 1,
+    "terme": { "fr": "Testware", "en": "Testware" },
+    "definition": {
+      "fr": "Produits d'activité créés en sortie des activités de test (plans, cas de test, scripts, données, journaux, rapports).",
+      "en": "Work products produced during the test process for use in planning, designing, executing, evaluating, and reporting on testing."
+    },
+    "source": { "type": "syllabus", "section": "1.4.3", "page": 20, "reference": "Syllabus v4.0.1 Sec. 1.4.3 p. 20" }
+  },
+  {
+    "id": "kw-traceability",
+    "chapitre": 1,
+    "terme": { "fr": "Traçabilité", "en": "Traceability" },
+    "definition": {
+      "fr": "Degré auquel une relation peut être établie entre deux ou plusieurs produits d'activité (ex. exigences, cas de test, résultats, défauts).",
+      "en": "The degree to which a relationship can be established between two or more work products (e.g., test basis, testware, results, defects)."
+    },
+    "source": { "type": "syllabus", "section": "1.4.4", "page": 20, "reference": "Syllabus v4.0.1 Sec. 1.4.4 p. 20 (ajout v4.0.1)" },
+    "v401_ajout": true
+  },
+  {
+    "id": "kw-validation",
+    "chapitre": 1,
+    "terme": { "fr": "Validation", "en": "Validation" },
+    "definition": {
+      "fr": "Confirmation que le système répond aux besoins des utilisateurs et autres parties prenantes dans son environnement opérationnel.",
+      "en": "Checking whether the system meets users' and other stakeholders' needs in its operational environment."
+    },
+    "source": { "type": "syllabus", "section": "1.1", "page": 15, "reference": "Syllabus v4.0.1 Sec. 1.1 p. 15" }
+  },
+  {
+    "id": "kw-verification",
+    "chapitre": 1,
+    "terme": { "fr": "Vérification", "en": "Verification" },
+    "definition": {
+      "fr": "Confirmation par examen et preuves tangibles que le système satisfait aux exigences spécifiées.",
+      "en": "Checking whether the system meets specified requirements."
+    },
+    "source": { "type": "syllabus", "section": "1.1", "page": 15, "reference": "Syllabus v4.0.1 Sec. 1.1 p. 15" }
+  },
+  {
+    "id": "kw-acceptance-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test d'acceptation", "en": "Acceptance testing" },
+    "definition": {
+      "fr": "Niveau de test centré sur la validation et la démonstration que le système répond aux besoins métier et est prêt au déploiement.",
+      "en": "Test level focusing on validation and demonstrating readiness for deployment by fulfilling users' business needs."
+    },
+    "source": { "type": "syllabus", "section": "2.2.1", "page": 29, "reference": "Syllabus v4.0.1 Sec. 2.2.1 p. 29" }
+  },
+  {
+    "id": "kw-black-box-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test boîte noire", "en": "Black-box testing" },
+    "definition": {
+      "fr": "Type de test basé sur les spécifications, dérivant les tests de documents sans référence à la structure interne de l'objet de test.",
+      "en": "Specification-based testing deriving tests from documentation not related to the internal structure of the test object."
+    },
+    "source": { "type": "syllabus", "section": "2.2.2", "page": 30, "reference": "Syllabus v4.0.1 Sec. 2.2.2 p. 30" }
+  },
+  {
+    "id": "kw-component-integration-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test d'intégration de composants", "en": "Component integration testing" },
+    "definition": {
+      "fr": "Niveau de test centré sur les interfaces et interactions entre composants.",
+      "en": "Test level focusing on testing the interfaces and interactions between components."
+    },
+    "source": { "type": "syllabus", "section": "2.2.1", "page": 29, "reference": "Syllabus v4.0.1 Sec. 2.2.1 p. 29" }
+  },
+  {
+    "id": "kw-component-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test de composants", "en": "Component testing" },
+    "definition": {
+      "fr": "Niveau de test (aussi appelé test unitaire) qui teste les composants individuellement et de manière isolée.",
+      "en": "Test level (also known as unit testing) focusing on testing individual components in isolation."
+    },
+    "source": { "type": "syllabus", "section": "2.2.1", "page": 29, "reference": "Syllabus v4.0.1 Sec. 2.2.1 p. 29" }
+  },
+  {
+    "id": "kw-confirmation-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test de confirmation", "en": "Confirmation testing" },
+    "definition": {
+      "fr": "Test confirmant qu'un défaut d'origine a bien été corrigé avec succès.",
+      "en": "Testing that confirms an original defect has been successfully fixed."
+    },
+    "source": { "type": "syllabus", "section": "2.2.3", "page": 30, "reference": "Syllabus v4.0.1 Sec. 2.2.3 p. 30" }
+  },
+  {
+    "id": "kw-functional-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test fonctionnel", "en": "Functional testing" },
+    "definition": {
+      "fr": "Type de test évaluant les fonctions que le composant ou système doit exécuter (« ce que » le système fait : complétude, exactitude, pertinence).",
+      "en": "Testing evaluating the functions a component or system should perform ('what' it does: completeness, correctness, appropriateness)."
+    },
+    "source": { "type": "syllabus", "section": "2.2.2", "page": 29, "reference": "Syllabus v4.0.1 Sec. 2.2.2 p. 29" }
+  },
+  {
+    "id": "kw-integration-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test d'intégration", "en": "Integration testing" },
+    "definition": {
+      "fr": "Test centré sur les interactions et interfaces entre composants ou entre systèmes.",
+      "en": "A test level focusing on interactions between components or systems."
+    },
+    "source": { "type": "glossaire", "section": "2.2.1", "page": 29, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 2.2.1" }
+  },
+  {
+    "id": "kw-maintenance-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test de maintenance", "en": "Maintenance testing" },
+    "definition": {
+      "fr": "Test des changements apportés à un système opérationnel (modifications, migrations/mises à niveau, retrait) et recherche de régressions.",
+      "en": "Testing changes to an operational system (modifications, migrations/upgrades, retirement) and checking unchanged parts for regressions."
+    },
+    "source": { "type": "syllabus", "section": "2.3", "page": 31, "reference": "Syllabus v4.0.1 Sec. 2.3 p. 31" }
+  },
+  {
+    "id": "kw-non-functional-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test non fonctionnel", "en": "Non-functional testing" },
+    "definition": {
+      "fr": "Type de test évaluant « comment » le système se comporte selon les caractéristiques qualité ISO/IEC 25010 (performance, compatibilité, utilisabilité/capacité d'interaction, fiabilité, sécurité, maintenabilité, portabilité/flexibilité, sûreté).",
+      "en": "Testing 'how well' the system behaves against ISO/IEC 25010 quality characteristics (performance efficiency, compatibility, usability/interaction capability, reliability, security, maintainability, portability/flexibility, safety)."
+    },
+    "source": { "type": "syllabus", "section": "2.2.2", "page": 29, "reference": "Syllabus v4.0.1 Sec. 2.2.2 p. 29-30 (ISO 25010:2023)" }
+  },
+  {
+    "id": "kw-regression-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test de régression", "en": "Regression testing" },
+    "definition": {
+      "fr": "Test confirmant qu'aucun effet indésirable n'a été introduit ou révélé dans des parties inchangées à la suite d'une modification.",
+      "en": "Testing confirming that no adverse consequences have been caused by a change in unchanged parts of the software or environment."
+    },
+    "source": { "type": "syllabus", "section": "2.2.3", "page": 30, "reference": "Syllabus v4.0.1 Sec. 2.2.3 p. 30" }
+  },
+  {
+    "id": "kw-shift-left",
+    "chapitre": 2,
+    "terme": { "fr": "Shift left", "en": "Shift left" },
+    "definition": {
+      "fr": "Approche consistant à effectuer les activités de test plus tôt dans le cycle de vie logiciel, sans négliger les tests plus tardifs.",
+      "en": "An approach to perform testing earlier in the SDLC without neglecting testing later in the lifecycle."
+    },
+    "source": { "type": "syllabus", "section": "2.1.5", "page": 27, "reference": "Syllabus v4.0.1 Sec. 2.1.5 p. 27" }
+  },
+  {
+    "id": "kw-system-integration-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test d'intégration de systèmes", "en": "System integration testing" },
+    "definition": {
+      "fr": "Niveau de test centré sur les interfaces entre le système testé et d'autres systèmes ou services externes.",
+      "en": "Test level focusing on testing interfaces between the system under test and other systems or external services."
+    },
+    "source": { "type": "syllabus", "section": "2.2.1", "page": 29, "reference": "Syllabus v4.0.1 Sec. 2.2.1 p. 29" }
+  },
+  {
+    "id": "kw-system-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test système", "en": "System testing" },
+    "definition": {
+      "fr": "Niveau de test centré sur le comportement global et les capacités d'un système complet (tâches de bout en bout et caractéristiques non fonctionnelles).",
+      "en": "Test level focusing on the overall behavior and capabilities of an entire system or product, including end-to-end functional and non-functional testing."
+    },
+    "source": { "type": "syllabus", "section": "2.2.1", "page": 29, "reference": "Syllabus v4.0.1 Sec. 2.2.1 p. 29" }
+  },
+  {
+    "id": "kw-test-level",
+    "chapitre": 2,
+    "terme": { "fr": "Niveau de test", "en": "Test level" },
+    "definition": {
+      "fr": "Groupe d'activités de test organisées et gérées ensemble, correspondant à une instance du processus de test à une phase du développement.",
+      "en": "A specific instantiation of a test process grouping test activities organized and managed together at a given development phase."
+    },
+    "source": { "type": "syllabus", "section": "2.2", "page": 28, "reference": "Syllabus v4.0.1 Sec. 2.2 p. 28" }
+  },
+  {
+    "id": "kw-test-type",
+    "chapitre": 2,
+    "terme": { "fr": "Type de test", "en": "Test type" },
+    "definition": {
+      "fr": "Groupe d'activités de test liées à des caractéristiques qualité spécifiques, applicable à tous les niveaux de test.",
+      "en": "A group of test activities related to specific quality characteristics, applicable at every test level."
+    },
+    "source": { "type": "syllabus", "section": "2.2", "page": 28, "reference": "Syllabus v4.0.1 Sec. 2.2 p. 28" }
+  },
+  {
+    "id": "kw-white-box-testing",
+    "chapitre": 2,
+    "terme": { "fr": "Test boîte blanche", "en": "White-box testing" },
+    "definition": {
+      "fr": "Type de test basé sur la structure interne et l'implémentation du système (code, architecture, flux) pour atteindre un niveau de couverture.",
+      "en": "Structure-based testing deriving tests from the system's implementation or internal structure to achieve an acceptable coverage level."
+    },
+    "source": { "type": "syllabus", "section": "2.2.2", "page": 30, "reference": "Syllabus v4.0.1 Sec. 2.2.2 p. 30" }
+  },
+  {
+    "id": "kw-anomaly",
+    "chapitre": 3,
+    "terme": { "fr": "Anomalie", "en": "Anomaly" },
+    "definition": {
+      "fr": "Condition qui s'écarte de ce qui est attendu (d'après les spécifications, normes ou attentes) et qui peut être ou non un défaut.",
+      "en": "A condition that deviates from expectation (which may turn out to be a defect or something else)."
+    },
+    "source": { "type": "glossaire", "section": "3.2.2", "page": 35, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 3.2.2 & 5.5" }
+  },
+  {
+    "id": "kw-dynamic-testing",
+    "chapitre": 3,
+    "terme": { "fr": "Test dynamique", "en": "Dynamic testing" },
+    "definition": {
+      "fr": "Test impliquant l'exécution de l'objet de test logiciel pour provoquer des défaillances et évaluer le comportement.",
+      "en": "Testing that involves the execution of the software of a component or system."
+    },
+    "source": { "type": "syllabus", "section": "1.1", "page": 15, "reference": "Syllabus v4.0.1 Sec. 1.1 p. 15 & Sec. 3.1.3 p. 34" }
+  },
+  {
+    "id": "kw-formal-review",
+    "chapitre": 3,
+    "terme": { "fr": "Revue formelle", "en": "Formal review" },
+    "definition": {
+      "fr": "Revue suivant un processus défini avec rôles formellement attribués, résultats documentés et critères de sortie mesurables.",
+      "en": "A review that follows a defined process with formally documented output and defined roles."
+    },
+    "source": { "type": "glossaire", "section": "3.2.4", "page": 36, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 3.2.4" }
+  },
+  {
+    "id": "kw-informal-review",
+    "chapitre": 3,
+    "terme": { "fr": "Revue informelle", "en": "Informal review" },
+    "definition": {
+      "fr": "Type de revue sans processus défini ni sortie formelle documentée, ayant pour objectif principal de détecter des anomalies.",
+      "en": "A review type not following a defined process and requiring no formal documented output, mainly aiming to detect anomalies."
+    },
+    "source": { "type": "syllabus", "section": "3.2.4", "page": 36, "reference": "Syllabus v4.0.1 Sec. 3.2.4 p. 36" }
+  },
+  {
+    "id": "kw-inspection",
+    "chapitre": 3,
+    "terme": { "fr": "Inspection", "en": "Inspection" },
+    "definition": {
+      "fr": "Type de revue le plus formel suivant tout le processus générique avec collecte de métriques ; l'auteur ne peut être ni responsable de revue ni secrétaire.",
+      "en": "The most formal review type following the complete generic process with metrics collection; the author cannot act as review leader or scribe."
+    },
+    "source": { "type": "syllabus", "section": "3.2.4", "page": 37, "reference": "Syllabus v4.0.1 Sec. 3.2.4 p. 37" }
+  },
+  {
+    "id": "kw-review",
+    "chapitre": 3,
+    "terme": { "fr": "Revue", "en": "Review" },
+    "definition": {
+      "fr": "Type de test statique consistant en un examen manuel d'un produit d'activité pour évaluer sa qualité et détecter des anomalies.",
+      "en": "A type of static testing in which a work product is manually examined to evaluate quality and detect anomalies."
+    },
+    "source": { "type": "syllabus", "section": "3.1", "page": 33, "reference": "Syllabus v4.0.1 Sec. 3.1 p. 33" }
+  },
+  {
+    "id": "kw-static-analysis",
+    "chapitre": 3,
+    "terme": { "fr": "Analyse statique", "en": "Static analysis" },
+    "definition": {
+      "fr": "Évaluation outillée d'un produit d'activité structuré (code, modèle, texte à syntaxe formelle) sans l'exécuter.",
+      "en": "Evaluation of a structured work product (e.g., code or models) using a tool without executing it."
+    },
+    "source": { "type": "syllabus", "section": "3.1.1", "page": 33, "reference": "Syllabus v4.0.1 Sec. 3.1.1 p. 33" }
+  },
+  {
+    "id": "kw-static-testing",
+    "chapitre": 3,
+    "terme": { "fr": "Test statique", "en": "Static testing" },
+    "definition": {
+      "fr": "Test qui évalue un produit d'activité sans exécuter le logiciel (revues manuelles et analyse statique outillée) pour trouver directement des défauts.",
+      "en": "Testing that evaluates work products without executing software (reviews and static analysis) to find defects directly."
+    },
+    "source": { "type": "syllabus", "section": "3.1", "page": 33, "reference": "Syllabus v4.0.1 Sec. 3.1 p. 33" }
+  },
+  {
+    "id": "kw-technical-review",
+    "chapitre": 3,
+    "terme": { "fr": "Revue technique", "en": "Technical review" },
+    "definition": {
+      "fr": "Revue menée par des réviseurs techniquement qualifiés et animée par un modérateur pour obtenir un consensus et décider sur un problème technique.",
+      "en": "A review performed by technically qualified reviewers and led by a moderator to gain consensus and make decisions on a technical problem."
+    },
+    "source": { "type": "syllabus", "section": "3.2.4", "page": 37, "reference": "Syllabus v4.0.1 Sec. 3.2.4 p. 37" }
+  },
+  {
+    "id": "kw-walkthrough",
+    "chapitre": 3,
+    "terme": { "fr": "Relecture technique (Walkthrough)", "en": "Walkthrough" },
+    "definition": {
+      "fr": "Revue dirigée par l'auteur visant à évaluer la qualité, former les participants, obtenir un consensus, générer des idées et détecter des anomalies.",
+      "en": "A review led by the author to evaluate quality, educate reviewers, gain consensus, generate ideas, and detect anomalies."
+    },
+    "source": { "type": "syllabus", "section": "3.2.4", "page": 36, "reference": "Syllabus v4.0.1 Sec. 3.2.4 p. 36" }
+  },
+  {
+    "id": "kw-acceptance-criteria",
+    "chapitre": 4,
+    "terme": { "fr": "Critères d'acceptation", "en": "Acceptance criteria" },
+    "definition": {
+      "fr": "Conditions qu'une implémentation d'une user story doit satisfaire pour être acceptée par les parties prenantes (format scénario ou règles).",
+      "en": "Conditions an implementation of a user story must meet to be accepted by stakeholders (scenario-oriented or rule-oriented)."
+    },
+    "source": { "type": "syllabus", "section": "4.5.2", "page": 45, "reference": "Syllabus v4.0.1 Sec. 4.5.2 p. 45-46" }
+  },
+  {
+    "id": "kw-atdd",
+    "chapitre": 4,
+    "terme": { "fr": "Développement piloté par les tests d'acceptation (ATDD)", "en": "Acceptance test-driven development" },
+    "definition": {
+      "fr": "Approche test-first où les cas de test sont créés de façon collaborative à partir des critères d'acceptation avant l'implémentation de la user story.",
+      "en": "A test-first approach where test cases are collaboratively created from acceptance criteria prior to implementing the user story."
+    },
+    "source": { "type": "syllabus", "section": "4.5.3", "page": 46, "reference": "Syllabus v4.0.1 Sec. 4.5.3 p. 46" }
+  },
+  {
+    "id": "kw-black-box-technique",
+    "chapitre": 4,
+    "terme": { "fr": "Technique de test boîte noire", "en": "Black-box test technique" },
+    "definition": {
+      "fr": "Technique basée sur l'analyse du comportement spécifié sans référence à la structure interne (partitions d'équivalence, valeurs limites, tables de décision, transitions d'états).",
+      "en": "A technique based on analyzing specified behavior without reference to internal structure (EP, BVA, decision tables, state transitions)."
+    },
+    "source": { "type": "syllabus", "section": "4.1", "page": 39, "reference": "Syllabus v4.0.1 Sec. 4.1 p. 39" }
+  },
+  {
+    "id": "kw-bva",
+    "chapitre": 4,
+    "terme": { "fr": "Analyse des valeurs limites", "en": "Boundary value analysis" },
+    "definition": {
+      "fr": "Technique boîte noire pour partitions ordonnées exerçant les valeurs frontières (en 2 valeurs ou 3 valeurs avec les deux voisins).",
+      "en": "A black-box technique for ordered partitions exercising boundary values (2-value or 3-value including both neighbors)."
+    },
+    "source": { "type": "syllabus", "section": "4.2.2", "page": 40, "reference": "Syllabus v4.0.1 Sec. 4.2.2 p. 40" }
+  },
+  {
+    "id": "kw-branch-coverage",
+    "chapitre": 4,
+    "terme": { "fr": "Couverture des branches", "en": "Branch coverage" },
+    "definition": {
+      "fr": "Pourcentage de branches (transferts de contrôle conditionnels et inconditionnels) exercées par les cas de test ; 100 % subsume 100 % de couverture des instructions.",
+      "en": "Percentage of branches (conditional and unconditional transfers of control) exercised by test cases; 100% subsumes 100% statement coverage."
+    },
+    "source": { "type": "syllabus", "section": "4.3.2", "page": 43, "reference": "Syllabus v4.0.1 Sec. 4.3.2 p. 43" }
+  },
+  {
+    "id": "kw-checklist-based-testing",
+    "chapitre": 4,
+    "terme": { "fr": "Test basé sur une liste de contrôle", "en": "Checklist-based testing" },
+    "definition": {
+      "fr": "Technique basée sur l'expérience où le testeur conçoit et exécute des tests couvrant les conditions listées dans une checklist maintenue à jour.",
+      "en": "An experience-based technique where tests are designed and executed to cover test conditions from a maintained checklist."
+    },
+    "source": { "type": "syllabus", "section": "4.4.3", "page": 44, "reference": "Syllabus v4.0.1 Sec. 4.4.3 p. 44" }
+  },
+  {
+    "id": "kw-collaboration-based-approach",
+    "chapitre": 4,
+    "terme": { "fr": "Approche de test basée sur la collaboration", "en": "Collaboration-based test approach" },
+    "definition": {
+      "fr": "Approche centrée sur la prévention des défauts par la collaboration et la communication (user stories collaboratives, critères d'acceptation, ATDD).",
+      "en": "An approach focusing on defect avoidance through collaboration and communication (collaborative user stories, acceptance criteria, ATDD)."
+    },
+    "source": { "type": "syllabus", "section": "4.5", "page": 45, "reference": "Syllabus v4.0.1 Sec. 4.5 p. 45" }
+  },
+  {
+    "id": "kw-coverage-item",
+    "chapitre": 4,
+    "terme": { "fr": "Élément de couverture", "en": "Coverage item" },
+    "definition": {
+      "fr": "Attribut ou combinaison d'attributs dérivés d'une ou plusieurs conditions de test au moyen d'une technique de test.",
+      "en": "An attribute or combination of attributes derived from one or more test conditions by using a test technique."
+    },
+    "source": { "type": "glossaire", "section": "4.1", "page": 39, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 4.1" }
+  },
+  {
+    "id": "kw-decision-table-testing",
+    "chapitre": 4,
+    "terme": { "fr": "Test par table de décision", "en": "Decision table testing" },
+    "definition": {
+      "fr": "Technique boîte noire modélisant les combinaisons de conditions et actions résultantes ; les éléments de couverture sont les colonnes faisables.",
+      "en": "A black-box technique modeling combinations of conditions and resulting actions; coverage items are feasible columns (rules)."
+    },
+    "source": { "type": "syllabus", "section": "4.2.3", "page": 41, "reference": "Syllabus v4.0.1 Sec. 4.2.3 p. 41" }
+  },
+  {
+    "id": "kw-equivalence-partitioning",
+    "chapitre": 4,
+    "terme": { "fr": "Partitions d'équivalence", "en": "Equivalence partitioning" },
+    "definition": {
+      "fr": "Technique boîte noire divisant les données en partitions disjointes non vides (valides et invalides) traitées identiquement ; une valeur par partition suffit.",
+      "en": "A black-box technique dividing data into non-overlapping, non-empty valid and invalid partitions processed identically; one test per partition suffices."
+    },
+    "source": { "type": "syllabus", "section": "4.2.1", "page": 39, "reference": "Syllabus v4.0.1 Sec. 4.2.1 p. 39-40" }
+  },
+  {
+    "id": "kw-error-guessing",
+    "chapitre": 4,
+    "terme": { "fr": "Estimation d'erreurs", "en": "Error guessing" },
+    "definition": {
+      "fr": "Technique basée sur l'expérience anticipant erreurs, défauts et défaillances à partir de l'historique et des fautes fréquentes (dont les attaques de fautes).",
+      "en": "An experience-based technique anticipating errors, defects, and failures using tester knowledge (implemented e.g. via fault attacks)."
+    },
+    "source": { "type": "syllabus", "section": "4.4.1", "page": 43, "reference": "Syllabus v4.0.1 Sec. 4.4.1 p. 43-44" }
+  },
+  {
+    "id": "kw-experience-based-technique",
+    "chapitre": 4,
+    "terme": { "fr": "Technique de test basée sur l'expérience", "en": "Experience-based test technique" },
+    "definition": {
+      "fr": "Technique exploitant les connaissances et l'expérience des testeurs en complément des techniques boîte noire et boîte blanche.",
+      "en": "A technique using testers' knowledge and experience to design and implement tests, complementing black-box and white-box techniques."
+    },
+    "source": { "type": "syllabus", "section": "4.1", "page": 39, "reference": "Syllabus v4.0.1 Sec. 4.1 p. 39" }
+  },
+  {
+    "id": "kw-exploratory-testing",
+    "chapitre": 4,
+    "terme": { "fr": "Test exploratoire", "en": "Exploratory testing" },
+    "definition": {
+      "fr": "Technique où les tests sont simultanément conçus, exécutés et évalués pendant que le testeur découvre l'objet de test (souvent cadré par des chartes en sessions).",
+      "en": "Testing where tests are simultaneously designed, executed, and evaluated while learning about the test object (often structured via session-based charters)."
+    },
+    "source": { "type": "syllabus", "section": "4.4.2", "page": 44, "reference": "Syllabus v4.0.1 Sec. 4.4.2 p. 44" }
+  },
+  {
+    "id": "kw-state-transition-testing",
+    "chapitre": 4,
+    "terme": { "fr": "Test de transition d'états", "en": "State transition testing" },
+    "definition": {
+      "fr": "Technique boîte noire modélisant états et transitions (diagramme ou table d'états) avec 3 critères : tous les états, transitions valides (0-switch), toutes les transitions.",
+      "en": "A black-box technique modeling states and transitions (state diagram/table) with 3 coverage criteria: all states, valid transitions (0-switch), all transitions."
+    },
+    "source": { "type": "syllabus", "section": "4.2.4", "page": 41, "reference": "Syllabus v4.0.1 Sec. 4.2.4 p. 41-42" }
+  },
+  {
+    "id": "kw-statement-coverage",
+    "chapitre": 4,
+    "terme": { "fr": "Couverture des instructions", "en": "Statement coverage" },
+    "definition": {
+      "fr": "Pourcentage d'instructions exécutables du code exercées au moins une fois par les cas de test.",
+      "en": "Percentage of executable statements in the code exercised at least once by test cases."
+    },
+    "source": { "type": "syllabus", "section": "4.3.1", "page": 42, "reference": "Syllabus v4.0.1 Sec. 4.3.1 p. 42" }
+  },
+  {
+    "id": "kw-test-technique",
+    "chapitre": 4,
+    "terme": { "fr": "Technique de test", "en": "Test technique" },
+    "definition": {
+      "fr": "Procédure systématique aidant le testeur à définir des conditions de test, éléments de couverture, cas et données de test.",
+      "en": "A procedure used to define test conditions, design test cases, and specify test data systematically."
+    },
+    "source": { "type": "syllabus", "section": "4.1", "page": 39, "reference": "Syllabus v4.0.1 Sec. 4.1 p. 39" }
+  },
+  {
+    "id": "kw-white-box-technique",
+    "chapitre": 4,
+    "terme": { "fr": "Technique de test boîte blanche", "en": "White-box test technique" },
+    "definition": {
+      "fr": "Technique basée sur l'analyse de la structure interne et du traitement de l'objet de test (test des instructions, test des branches).",
+      "en": "A technique based on analyzing the test object's internal structure and processing (statement testing, branch testing)."
+    },
+    "source": { "type": "syllabus", "section": "4.1", "page": 39, "reference": "Syllabus v4.0.1 Sec. 4.1 p. 39" }
+  },
+  {
+    "id": "kw-defect-management",
+    "chapitre": 5,
+    "terme": { "fr": "Gestion des défauts", "en": "Defect management" },
+    "definition": {
+      "fr": "Processus incluant un workflow et des règles de classification pour traiter chaque anomalie de sa découverte jusqu'à sa clôture.",
+      "en": "Process including a workflow and classification rules for handling defects/anomalies from discovery to closure."
+    },
+    "source": { "type": "syllabus", "section": "5.5", "page": 56, "reference": "Syllabus v4.0.1 Sec. 5.5 p. 56" }
+  },
+  {
+    "id": "kw-defect-report",
+    "chapitre": 5,
+    "terme": { "fr": "Rapport de défaut", "en": "Defect report" },
+    "definition": {
+      "fr": "Documentation d'une anomalie fournissant les informations suffisantes pour la reproduire, la résoudre, suivre la qualité et améliorer le processus.",
+      "en": "Documentation of an anomaly providing sufficient information to reproduce and resolve it, track quality, and improve processes."
+    },
+    "source": { "type": "syllabus", "section": "5.5", "page": 56, "reference": "Syllabus v4.0.1 Sec. 5.5 p. 56-57" }
+  },
+  {
+    "id": "kw-entry-criteria",
+    "chapitre": 5,
+    "terme": { "fr": "Critères d'entrée", "en": "Entry criteria" },
+    "definition": {
+      "fr": "Préconditions définies pour démarrer une activité donnée (appelés Definition of Ready en Agile).",
+      "en": "Preconditions for undertaking a given activity (often called Definition of Ready in Agile)."
+    },
+    "source": { "type": "syllabus", "section": "5.1.3", "page": 49, "reference": "Syllabus v4.0.1 Sec. 5.1.3 p. 49" }
+  },
+  {
+    "id": "kw-exit-criteria",
+    "chapitre": 5,
+    "terme": { "fr": "Critères de sortie", "en": "Exit criteria" },
+    "definition": {
+      "fr": "Conditions devant être satisfaites pour déclarer une activité terminée (appelés Definition of Done en Agile).",
+      "en": "Conditions that must be achieved to declare an activity completed (often called Definition of Done in Agile)."
+    },
+    "source": { "type": "syllabus", "section": "5.1.3", "page": 49, "reference": "Syllabus v4.0.1 Sec. 5.1.3 p. 49" }
+  },
+  {
+    "id": "kw-product-risk",
+    "chapitre": 5,
+    "terme": { "fr": "Risque produit", "en": "Product risk" },
+    "definition": {
+      "fr": "Risque lié aux caractéristiques qualité du produit (fonctionnalité erronée, performance insuffisante, faille de sécurité, etc.).",
+      "en": "A risk related to product quality characteristics (e.g., wrong functionality, poor response time, security vulnerabilities)."
+    },
+    "source": { "type": "syllabus", "section": "5.2.2", "page": 52, "reference": "Syllabus v4.0.1 Sec. 5.2.2 p. 52" }
+  },
+  {
+    "id": "kw-project-risk",
+    "chapitre": 5,
+    "terme": { "fr": "Risque projet", "en": "Project risk" },
+    "definition": {
+      "fr": "Risque lié à la gestion et au contrôle du projet (organisation, personnes, technique, fournisseurs) impactant délais, budget ou périmètre.",
+      "en": "A risk related to project management and control (organizational, people, technical, supplier issues) impacting schedule, budget, or scope."
+    },
+    "source": { "type": "syllabus", "section": "5.2.2", "page": 52, "reference": "Syllabus v4.0.1 Sec. 5.2.2 p. 52" }
+  },
+  {
+    "id": "kw-risk",
+    "chapitre": 5,
+    "terme": { "fr": "Risque", "en": "Risk" },
+    "definition": {
+      "fr": "Événement, danger ou situation potentielle dont la survenance provoque un effet négatif, caractérisé par sa probabilité et son impact.",
+      "en": "A potential event, hazard, or situation whose occurrence causes an adverse effect, characterized by likelihood and impact."
+    },
+    "source": { "type": "syllabus", "section": "5.2.1", "page": 52, "reference": "Syllabus v4.0.1 Sec. 5.2.1 p. 52" }
+  },
+  {
+    "id": "kw-risk-analysis",
+    "chapitre": 5,
+    "terme": { "fr": "Analyse des risques", "en": "Risk analysis" },
+    "definition": {
+      "fr": "Processus global combinant l'identification des risques et l'évaluation des risques pour orienter l'effort de test.",
+      "en": "The overall process of risk identification and risk assessment to focus test effort."
+    },
+    "source": { "type": "syllabus", "section": "5.2", "page": 51, "reference": "Syllabus v4.0.1 Sec. 5.2 p. 51-52" }
+  },
+  {
+    "id": "kw-risk-assessment",
+    "chapitre": 5,
+    "terme": { "fr": "Évaluation des risques", "en": "Risk assessment" },
+    "definition": {
+      "fr": "Catégorisation des risques identifiés, détermination de leur probabilité, impact et niveau de risque, priorisation et proposition de réponses.",
+      "en": "Categorizing identified risks, determining likelihood, impact, and risk level, prioritizing, and proposing handling options."
+    },
+    "source": { "type": "syllabus", "section": "5.2.3", "page": 52, "reference": "Syllabus v4.0.1 Sec. 5.2.3 p. 52-53" }
+  },
+  {
+    "id": "kw-risk-control",
+    "chapitre": 5,
+    "terme": { "fr": "Maîtrise des risques", "en": "Risk control" },
+    "definition": {
+      "fr": "Ensemble des mesures prises en réponse aux risques évalués, comprenant l'atténuation des risques et le suivi des risques.",
+      "en": "All measures taken in response to assessed risks, consisting of risk mitigation and risk monitoring."
+    },
+    "source": { "type": "syllabus", "section": "5.2.4", "page": 53, "reference": "Syllabus v4.0.1 Sec. 5.2.4 p. 53" }
+  },
+  {
+    "id": "kw-risk-identification",
+    "chapitre": 5,
+    "terme": { "fr": "Identification des risques", "en": "Risk identification" },
+    "definition": {
+      "fr": "Activité consistant à dresser une liste complète des risques (brainstorming, ateliers, entretiens, diagrammes cause-effet).",
+      "en": "Process of generating a comprehensive list of risks (e.g., via brainstorming, workshops, interviews, cause-effect diagrams)."
+    },
+    "source": { "type": "syllabus", "section": "5.2.3", "page": 52, "reference": "Syllabus v4.0.1 Sec. 5.2.3 p. 52" }
+  },
+  {
+    "id": "kw-risk-level",
+    "chapitre": 5,
+    "terme": { "fr": "Niveau de risque", "en": "Risk level" },
+    "definition": {
+      "fr": "Mesure qualitative ou quantitative d'un risque déterminée par sa probabilité d'occurrence et son impact.",
+      "en": "Qualitative or quantitative measure of a risk defined by its risk likelihood and risk impact."
+    },
+    "source": { "type": "syllabus", "section": "5.2.1", "page": 52, "reference": "Syllabus v4.0.1 Sec. 5.2.1 p. 52" }
+  },
+  {
+    "id": "kw-risk-management",
+    "chapitre": 5,
+    "terme": { "fr": "Gestion des risques", "en": "Risk management" },
+    "definition": {
+      "fr": "Activités coordonnées d'analyse et de maîtrise des risques pour augmenter la probabilité d'atteindre les objectifs et améliorer la qualité.",
+      "en": "Coordinated risk analysis and risk control activities to increase the likelihood of achieving objectives and improve product quality."
+    },
+    "source": { "type": "syllabus", "section": "5.2", "page": 51, "reference": "Syllabus v4.0.1 Sec. 5.2 p. 51" }
+  },
+  {
+    "id": "kw-risk-mitigation",
+    "chapitre": 5,
+    "terme": { "fr": "Atténuation des risques", "en": "Risk mitigation" },
+    "definition": {
+      "fr": "Mise en œuvre des actions proposées lors de l'évaluation pour réduire le niveau de risque.",
+      "en": "Implementing actions proposed during risk assessment to reduce the risk level."
+    },
+    "source": { "type": "syllabus", "section": "5.2.4", "page": 53, "reference": "Syllabus v4.0.1 Sec. 5.2.4 p. 53" }
+  },
+  {
+    "id": "kw-risk-monitoring",
+    "chapitre": 5,
+    "terme": { "fr": "Suivi des risques", "en": "Risk monitoring" },
+    "definition": {
+      "fr": "Activité vérifiant l'efficacité des actions d'atténuation, affinant l'évaluation et identifiant les nouveaux risques émergents.",
+      "en": "Activity ensuring mitigation actions are effective, gathering information to improve risk assessment, and identifying emerging risks."
+    },
+    "source": { "type": "syllabus", "section": "5.2.4", "page": 53, "reference": "Syllabus v4.0.1 Sec. 5.2.4 p. 53" }
+  },
+  {
+    "id": "kw-risk-based-testing",
+    "chapitre": 5,
+    "terme": { "fr": "Test basé sur les risques", "en": "Risk-based testing" },
+    "definition": {
+      "fr": "Approche de test dans laquelle les activités de test sont sélectionnées, priorisées et gérées selon l'analyse et la maîtrise des risques.",
+      "en": "A test approach where test activities are selected, prioritized, and managed based on risk analysis and risk control."
+    },
+    "source": { "type": "syllabus", "section": "5.2", "page": 51, "reference": "Syllabus v4.0.1 Sec. 5.2 p. 51" }
+  },
+  {
+    "id": "kw-test-approach",
+    "chapitre": 5,
+    "terme": { "fr": "Approche de test", "en": "Test approach" },
+    "definition": {
+      "fr": "Mise en œuvre de la stratégie de test pour un projet spécifique (niveaux, types, techniques, livrables, critères d'entrée/sortie, métriques).",
+      "en": "The implementation of the test strategy for a specific project (test levels, types, techniques, deliverables, entry/exit criteria, metrics)."
+    },
+    "source": { "type": "syllabus", "section": "5.1.1", "page": 48, "reference": "Syllabus v4.0.1 Sec. 5.1.1 p. 48" }
+  },
+  {
+    "id": "kw-test-completion-report",
+    "chapitre": 5,
+    "terme": { "fr": "Rapport de clôture de test", "en": "Test completion report" },
+    "definition": {
+      "fr": "Rapport synthétisant une activité de test achevée (évaluation qualité, écarts au plan, risques non atténués, défauts ouverts, leçons apprises).",
+      "en": "A report summarizing a completed test activity (quality evaluation, deviations from plan, unmitigated risks, open defects, lessons learned)."
+    },
+    "source": { "type": "syllabus", "section": "5.3.2", "page": 55, "reference": "Syllabus v4.0.1 Sec. 5.3.2 p. 55" }
+  },
+  {
+    "id": "kw-test-plan",
+    "chapitre": 5,
+    "terme": { "fr": "Plan de test", "en": "Test plan" },
+    "definition": {
+      "fr": "Document décrivant les objectifs, ressources, calendrier, risques, approche et processus de test pour un projet.",
+      "en": "A document describing the test objectives, resources, schedule, risks, approach, and processes for a test project."
+    },
+    "source": { "type": "syllabus", "section": "5.1.1", "page": 48, "reference": "Syllabus v4.0.1 Sec. 5.1.1 p. 48" }
+  },
+  {
+    "id": "kw-test-progress-report",
+    "chapitre": 5,
+    "terme": { "fr": "Rapport d'avancement de test", "en": "Test progress report" },
+    "definition": {
+      "fr": "Rapport produit régulièrement pendant le pilotage pour soutenir le contrôle des tests (période, avancement, obstacles, métriques, nouveaux risques).",
+      "en": "A report produced regularly during test monitoring to support test control (period, progress, impediments, metrics, new risks)."
+    },
+    "source": { "type": "syllabus", "section": "5.3.2", "page": 54, "reference": "Syllabus v4.0.1 Sec. 5.3.2 p. 54-55" }
+  },
+  {
+    "id": "kw-test-pyramid",
+    "chapitre": 5,
+    "terme": { "fr": "Pyramide de tests", "en": "Test pyramid" },
+    "definition": {
+      "fr": "Modèle illustrant la granularité des tests : nombreux tests rapides et isolés à la base (unitaires) et peu de tests lents de bout en bout au sommet.",
+      "en": "A model showing test granularity: many small, isolated, fast tests at the bottom and fewer slow, high-level end-to-end tests at the top."
+    },
+    "source": { "type": "syllabus", "section": "5.1.6", "page": 50, "reference": "Syllabus v4.0.1 Sec. 5.1.6 p. 50-51" }
+  },
+  {
+    "id": "kw-test-strategy",
+    "chapitre": 5,
+    "terme": { "fr": "Stratégie de test", "en": "Test strategy" },
+    "definition": {
+      "fr": "Description générique de haut niveau de la manière d'effectuer les tests au sein d'une organisation ou d'un programme, déclinée en approche par projet.",
+      "en": "High-level generic description of how testing should be performed across an organization or program, implemented via project test approaches."
+    },
+    "source": { "type": "glossaire", "section": "5.1.1", "page": 48, "reference": "Glossaire ISTQB / Syllabus v4.0.1 Sec. 5.1.1 (ajout v4.0.1)" },
+    "v401_ajout": true
+  },
+  {
+    "id": "kw-testing-quadrants",
+    "chapitre": 5,
+    "terme": { "fr": "Quadrants de test", "en": "Testing quadrants" },
+    "definition": {
+      "fr": "Modèle Agile (Brian Marick) classant les tests selon deux axes : orientés technologie ou métier, et soutien à l'équipe (Q1, Q2) ou critique du produit (Q3, Q4).",
+      "en": "Agile model (Brian Marick) grouping tests along two axes: technology vs business facing, and supporting the team (Q1, Q2) vs critiquing the product (Q3, Q4)."
+    },
+    "source": { "type": "syllabus", "section": "5.1.7", "page": 51, "reference": "Syllabus v4.0.1 Sec. 5.1.7 p. 51" }
+  },
+  {
+    "id": "kw-test-automation",
+    "chapitre": 6,
+    "terme": { "fr": "Automatisation des tests", "en": "Test automation" },
+    "definition": {
+      "fr": "Utilisation de logiciels pour exécuter ou soutenir des activités de test, offrant gain de temps et répétabilité mais comportant aussi des coûts et risques.",
+      "en": "The use of software to perform or support test activities, offering time savings and consistency alongside introduction, maintenance, and dependency risks."
+    },
+    "source": { "type": "syllabus", "section": "6.2", "page": 59, "reference": "Syllabus v4.0.1 Sec. 6.2 p. 59-60" }
+  }
+]

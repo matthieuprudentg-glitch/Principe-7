@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard — ISTQB v4.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Truculenta:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-[393px] mx-auto px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-md bg-light-background dark:bg-dark-background">
+
+    <!-- En-tête sobre -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button
+        type="button"
+        aria-label="Retour à l'accueil"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[2px_2px_0px_#1E1410] dark:shadow-[2px_2px_0px_#F7DDD6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press ease-press"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <div class="flex flex-col items-center">
+        <span data-design-text-token="title-md" class="font-title text-title-md">Flashcards</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Carte 8 / 20</span>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Ch. 1</span>
+    </header>
+
+    <!-- Carte centrale recto-verso au style cartoon -->
+    <main class="flex-1 flex flex-col items-center justify-center">
+      <button
+        id="flashcard-btn"
+        type="button"
+        aria-label="Retourner la carte"
+        class="w-full min-h-[380px] p-gutter-xl rounded-xl border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shadow-[6px_6px_0px_#1E1410] dark:shadow-[6px_6px_0px_#F7DDD6] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform duration-flip ease-flip flex flex-col justify-between text-left"
+      >
+        <div class="w-full flex items-center justify-between">
+          <span id="card-face-label" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container dark:bg-dark-surface-container">RECTO</span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">flip</span>
+        </div>
+
+        <!-- Face Recto : mot-clé FR + EN -->
+        <div id="face-recto" class="w-full flex flex-col items-center text-center gap-gutter-sm my-auto">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface">Oracle de test</h1>
+          <div class="w-12 h-1 bg-light-outline-variant dark:bg-dark-outline-variant"></div>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Test oracle</p>
+        </div>
+
+        <!-- Face Verso : définition courte + source -->
+        <div id="face-verso" class="w-full flex flex-col items-start gap-gutter-md my-auto" hidden>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-pretty">
+            Une source permettant de déterminer le résultat attendu à comparer avec le résultat obtenu du système testé.
+          </p>
+          <div class="px-gutter-sm py-gutter-xs rounded-sm border-2 border-light-ink dark:border-dark-ink bg-light-surface-container-low dark:bg-dark-surface-container-high">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Glossaire ISTQB v4.0 · Section 1.1</span>
+          </div>
+        </div>
+
+        <div class="w-full flex items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">touch_app</span>
+          <span id="card-hint" data-design-text-token="label-sm" class="font-label text-label-sm">Cliquer pour voir la définition</span>
+        </div>
+      </button>
+    </main>
+
+    <!-- Deux boutons clairs en bas : À revoir et Je savais -->
+    <footer class="grid grid-cols-2 gap-gutter-md pt-gutter-sm">
+      <!-- COMPONENT: button-destructive -->
+      <button
+        data-component-id="button-destructive"
+        data-component-type="button"
+        data-component-variant="destructive"
+        type="button"
+        class="py-gutter-md px-gutter-md rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container shadow-[3px_3px_0px_#1E1410] dark:shadow-[3px_3px_0px_#F7DDD6] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform duration-press ease-press flex items-center justify-center gap-gutter-sm"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">À revoir</span>
+      </button>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="py-gutter-md px-gutter-md rounded-md border-2 border-light-ink dark:border-dark-ink bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary shadow-[3px_3px_0px_#1E1410] dark:shadow-[3px_3px_0px_#F7DDD6] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform duration-press ease-press flex items-center justify-center gap-gutter-sm"
+      >
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Je savais</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var cardBtn = document.getElementById('flashcard-btn');
+      var recto = document.getElementById('face-recto');
+      var verso = document.getElementById('face-verso');
+      var label = document.getElementById('card-face-label');
+      var hint = document.getElementById('card-hint');
+      if (!cardBtn || !recto || !verso || !label || !hint) return;
+
+      var isVerso = false;
+      cardBtn.addEventListener('click', function () {
+        isVerso = !isVerso;
+        recto.hidden = isVerso;
+        verso.hidden = !isVerso;
+        label.textContent = isVerso ? 'VERSO' : 'RECTO';
+        hint.textContent = isVerso ? 'Cliquer pour voir le mot-clé' : 'Cliquer pour voir la définition';
+      });
+    })();
+  </script>
+</body>
+</html>
