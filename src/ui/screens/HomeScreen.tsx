@@ -78,7 +78,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </span>
             </div>
             <div className="flex flex-col">
-              <h1 className="font-headline text-[21px] leading-none">ISTQB v4.0</h1>
+              <h1 className="font-headline text-[21px] leading-none">Principe 7</h1>
               {offlineReady && (
                 <span className="font-label text-[9px] text-[var(--secondary)] font-semibold">
                   {isOffline ? 'Mode avion actif' : 'Prêt hors ligne'}
@@ -282,7 +282,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </span>
           </div>
           <div className="flex flex-col">
-            <h1 className="font-headline text-[22px] leading-none">ISTQB v4.0</h1>
+            <h1 className="font-headline text-[22px] leading-none">Principe 7</h1>
             <span className="font-label text-[10px] text-[var(--on-surface-variant)] flex items-center gap-1">
               {isOffline ? (
                 <>
@@ -291,7 +291,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               ) : offlineReady ? (
                 'Prêt hors ligne'
               ) : (
-                'Fondation QCM'
+                'ISTQB Fondation v4.0'
               )}
               {countdown && countdown.daysRemaining >= 0 ? ` · J-${countdown.daysRemaining}` : ''}
             </span>

@@ -9,7 +9,7 @@ export interface MagicLinkEmailParams {
  */
 export async function sendMagicLinkEmail({ to, magicUrl }: MagicLinkEmailParams): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM || 'ISTQB Fondation <onboarding@resend.dev>';
+  const from = process.env.EMAIL_FROM || 'Principe 7 <onboarding@resend.dev>';
 
   if (!apiKey) {
     if (process.env.NODE_ENV === 'production') {
@@ -28,7 +28,7 @@ export async function sendMagicLinkEmail({ to, magicUrl }: MagicLinkEmailParams)
     body: JSON.stringify({
       from,
       to: [to],
-      subject: 'Votre lien de connexion ISTQB Fondation',
+      subject: 'Votre lien de connexion Principe 7',
       text: [
         'Bonjour,',
         '',

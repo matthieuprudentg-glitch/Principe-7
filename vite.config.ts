@@ -18,8 +18,8 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//],
       },
       manifest: {
-        name: 'ISTQB Fondation v4.0 QCM',
-        short_name: 'ISTQB v4.0',
+        name: 'Principe 7',
+        short_name: 'Principe 7',
         description: 'Révision offline-first pour la certification ISTQB Testeur Certifié Niveau Fondation v4.0 / v4.0.1.',
         lang: 'fr',
         start_url: '/',

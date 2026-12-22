@@ -388,7 +388,7 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
   if (!hydrated) {
     return (
       <div className="h-[100dvh] w-full flex items-center justify-center bg-[var(--background)]">
-        <span className="font-headline text-[24px]">ISTQB v4.0</span>
+        <span className="font-headline text-[24px]">Principe 7</span>
       </div>
     );
   }

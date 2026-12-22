@@ -122,6 +122,6 @@ export function evaluateNotificationTrigger(
  * Generic, warm, privacy-safe notification payload (zero personal data on lock screen).
  */
 export const GENERIC_NOTIFICATION_PAYLOAD = {
-  title: 'ISTQB Fondation',
+  title: 'Principe 7',
   body: 'Quelques questions disponibles pour avancer tranquillement aujourd\'hui.',
 } as const;
