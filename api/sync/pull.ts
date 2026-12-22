@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSessionFromRequest } from '../_lib/auth';
-import { getDb } from '../_lib/db';
-import { checkRateLimit, getClientIp } from '../_lib/rate-limit';
+import { getSessionFromRequest } from '../_lib/auth.js';
+import { getDb } from '../_lib/db.js';
+import { checkRateLimit, getClientIp } from '../_lib/rate-limit.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method !== 'GET') {

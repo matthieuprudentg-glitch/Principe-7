@@ -1,4 +1,4 @@
-import type { ChapterNumber, Language } from './question';
+import type { ChapterNumber, Language } from './question.js';
 
 export type ExamMode = 'official_series' | 'official_shuffled';
 

@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { hashToken, setSessionCookie } from '../_lib/auth';
-import { getDb } from '../_lib/db';
-import { checkRateLimit, getClientIp } from '../_lib/rate-limit';
+import { hashToken, setSessionCookie } from '../_lib/auth.js';
+import { getDb } from '../_lib/db.js';
+import { checkRateLimit, getClientIp } from '../_lib/rate-limit.js';
 
 const verifySchema = z.object({
   token: z.string().min(20).max(200),

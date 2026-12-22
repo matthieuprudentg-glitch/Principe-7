@@ -1,5 +1,5 @@
-import { addDaysToDateKey, diffDateKeys, type Clock } from './clock';
-import type { SrsEntry, SrsStage } from './types/progress';
+import { addDaysToDateKey, diffDateKeys, type Clock } from './clock.js';
+import type { SrsEntry, SrsStage } from './types/progress.js';
 
 /**
  * Spaced-repetition intervals in days:

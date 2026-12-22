@@ -1,5 +1,5 @@
-import { diffDateKeys, type Clock } from './clock';
-import type { UserProgressState } from './types/progress';
+import { diffDateKeys, type Clock } from './clock.js';
+import type { UserProgressState } from './types/progress.js';
 
 export const QUIET_HOURS_START = 22; // 22:00 inclusive
 export const QUIET_HOURS_END = 8; // 08:00 exclusive (allowed: 8..21)

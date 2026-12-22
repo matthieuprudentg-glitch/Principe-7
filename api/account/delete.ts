@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { clearSessionCookie, getSessionFromRequest } from '../_lib/auth';
-import { getDb } from '../_lib/db';
-import { checkRateLimit, getClientIp } from '../_lib/rate-limit';
+import { clearSessionCookie, getSessionFromRequest } from '../_lib/auth.js';
+import { getDb } from '../_lib/db.js';
+import { checkRateLimit, getClientIp } from '../_lib/rate-limit.js';
 
 /**
  * GDPR endpoint: permanently deletes the user account, synced progress,

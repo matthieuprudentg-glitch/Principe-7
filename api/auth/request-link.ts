@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { generateMagicToken, MAGIC_LINK_TTL_MS } from '../_lib/auth';
-import { getDb } from '../_lib/db';
-import { sendMagicLinkEmail } from '../_lib/email';
-import { checkRateLimit, getClientIp } from '../_lib/rate-limit';
+import { generateMagicToken, MAGIC_LINK_TTL_MS } from '../_lib/auth.js';
+import { getDb } from '../_lib/db.js';
+import { sendMagicLinkEmail } from '../_lib/email.js';
+import { checkRateLimit, getClientIp } from '../_lib/rate-limit.js';
 
 const requestSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),

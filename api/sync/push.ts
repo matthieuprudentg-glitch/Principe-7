@@ -2,12 +2,12 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   mergeProgressStates,
   userProgressStateSchema,
-} from '../../src/domain/sync-merge';
-import type { UserProgressState } from '../../src/domain/types/progress';
-import { CURRENT_SCHEMA_VERSION } from '../../src/domain/types/sync';
-import { getSessionFromRequest } from '../_lib/auth';
-import { getDb } from '../_lib/db';
-import { checkRateLimit, getClientIp } from '../_lib/rate-limit';
+} from '../../src/domain/sync-merge.js';
+import type { UserProgressState } from '../../src/domain/types/progress.js';
+import { CURRENT_SCHEMA_VERSION } from '../../src/domain/types/sync.js';
+import { getSessionFromRequest } from '../_lib/auth.js';
+import { getDb } from '../_lib/db.js';
+import { checkRateLimit, getClientIp } from '../_lib/rate-limit.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method !== 'POST') {

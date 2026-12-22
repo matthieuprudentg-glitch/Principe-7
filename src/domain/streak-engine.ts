@@ -1,11 +1,11 @@
-import { addDaysToDateKey, diffDateKeys, type Clock } from './clock';
+import { addDaysToDateKey, diffDateKeys, type Clock } from './clock.js';
 import type {
   DailyActivity,
   DailyGoalOption,
   DayCalendarStatus,
   StreakState,
   UserProgressState,
-} from './types/progress';
+} from './types/progress.js';
 
 export const MAX_FREEZES = 2;
 export const DAYS_FOR_FREEZE = 7;

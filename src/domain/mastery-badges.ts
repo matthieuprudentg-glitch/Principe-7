@@ -1,10 +1,10 @@
-import { addDaysToDateKey, diffDateKeys, type Clock } from './clock';
-import { CHAPTER_WEIGHTS } from './config/exam-config';
-import { LEARNING_OBJECTIVES } from './config/syllabus-meta';
-import { isQuestionMastered } from './adaptive-engine';
-import { ALL_CHAPTERS } from './state-factory';
-import type { ChapterNumber, Question } from './types/question';
-import type { BadgeTier, ChapterBadgeState, UserProgressState } from './types/progress';
+import { addDaysToDateKey, diffDateKeys, type Clock } from './clock.js';
+import { CHAPTER_WEIGHTS } from './config/exam-config.js';
+import { LEARNING_OBJECTIVES } from './config/syllabus-meta.js';
+import { isQuestionMastered } from './adaptive-engine.js';
+import { ALL_CHAPTERS } from './state-factory.js';
+import type { ChapterNumber, Question } from './types/question.js';
+import type { BadgeTier, ChapterBadgeState, UserProgressState } from './types/progress.js';
 
 const TIER_RANK: Record<BadgeTier, number> = {
   none: 0,

@@ -1,4 +1,4 @@
-import type { ChapterNumber, Language } from './question';
+import type { ChapterNumber, Language } from './question.js';
 
 export type DailyGoalOption = 10 | 20 | 30;
 export type HomeLayoutPreference = 'focus_pouce' | 'liste_compacte';

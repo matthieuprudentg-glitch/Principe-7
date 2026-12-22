@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { ALL_CHAPTERS, ALL_SECRET_BADGES } from './state-factory';
-import { maxBadgeTier } from './mastery-badges';
-import type { ChapterNumber } from './types/question';
+import { ALL_CHAPTERS, ALL_SECRET_BADGES } from './state-factory.js';
+import { maxBadgeTier } from './mastery-badges.js';
+import type { ChapterNumber } from './types/question.js';
 import type {
   DailyActivity,
   ExamAttemptSummary,
@@ -9,8 +9,8 @@ import type {
   SecretBadgeId,
   SrsEntry,
   UserProgressState,
-} from './types/progress';
-import { CURRENT_SCHEMA_VERSION, type ExportEnvelope } from './types/sync';
+} from './types/progress.js';
+import { CURRENT_SCHEMA_VERSION, type ExportEnvelope } from './types/sync.js';
 
 const srsEntrySchema = z.object({
   itemId: z.string().min(1),

@@ -1,4 +1,4 @@
-import type { BilingualText, ChapterNumber } from './question';
+import type { BilingualText, ChapterNumber } from './question.js';
 
 export interface FlashcardSource {
   type: 'syllabus' | 'glossaire';

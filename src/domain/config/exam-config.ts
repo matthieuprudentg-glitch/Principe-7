@@ -1,4 +1,4 @@
-import type { ChapterNumber, KLevel } from '../types/question';
+import type { ChapterNumber, KLevel } from '../types/question.js';
 
 export interface OfficialExamConfig {
   totalQuestions: number;

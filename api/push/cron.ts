@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { FakeClock } from '../../src/domain/clock';
-import { evaluateNotificationTrigger } from '../../src/domain/notification-scheduler';
-import { userProgressStateSchema } from '../../src/domain/sync-merge';
-import { getDb } from '../_lib/db';
-import { sendAdaptivePushNotification } from '../_lib/web-push';
+import { FakeClock } from '../../src/domain/clock.js';
+import { evaluateNotificationTrigger } from '../../src/domain/notification-scheduler.js';
+import { userProgressStateSchema } from '../../src/domain/sync-merge.js';
+import { getDb } from '../_lib/db.js';
+import { sendAdaptivePushNotification } from '../_lib/web-push.js';
 
 /**
  * Hourly scheduled job (vercel.json crons) that evaluates adaptive notification rules

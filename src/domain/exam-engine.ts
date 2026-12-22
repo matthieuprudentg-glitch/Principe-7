@@ -1,9 +1,9 @@
-import type { Clock } from './clock';
-import { OFFICIAL_EXAM_CONFIG } from './config/exam-config';
-import { ALL_CHAPTERS, isAnswerCorrect } from './state-factory';
-import type { ActiveExamState, ExamMode, ExamResultDetail } from './types/exam';
-import type { ChapterNumber, KLevel, Language, Question } from './types/question';
-import type { ExamAttemptSummary } from './types/progress';
+import type { Clock } from './clock.js';
+import { OFFICIAL_EXAM_CONFIG } from './config/exam-config.js';
+import { ALL_CHAPTERS, isAnswerCorrect } from './state-factory.js';
+import type { ActiveExamState, ExamMode, ExamResultDetail } from './types/exam.js';
+import type { ChapterNumber, KLevel, Language, Question } from './types/question.js';
+import type { ExamAttemptSummary } from './types/progress.js';
 
 export function shuffleArray<T>(items: readonly T[], rng: () => number = Math.random): T[] {
   const copy = [...items];

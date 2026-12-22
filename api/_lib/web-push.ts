@@ -1,5 +1,5 @@
 import webpush from 'web-push';
-import { GENERIC_NOTIFICATION_PAYLOAD } from '../../src/domain/notification-scheduler';
+import { GENERIC_NOTIFICATION_PAYLOAD } from '../../src/domain/notification-scheduler.js';
 
 let vapidConfigured = false;
 

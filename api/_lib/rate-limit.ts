@@ -1,5 +1,5 @@
 import type { VercelRequest } from '@vercel/node';
-import { getDb } from './db';
+import { getDb } from './db.js';
 
 export interface RateLimitResult {
   allowed: boolean;

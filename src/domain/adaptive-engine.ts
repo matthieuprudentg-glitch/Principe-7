@@ -1,8 +1,8 @@
-import { diffDateKeys, type Clock } from './clock';
-import { LEARNING_OBJECTIVES } from './config/syllabus-meta';
-import { getDuePileItems } from './spaced-repetition';
-import type { ChapterNumber, KLevel, Question } from './types/question';
-import type { QuestionProgress, UserProgressState } from './types/progress';
+import { diffDateKeys, type Clock } from './clock.js';
+import { LEARNING_OBJECTIVES } from './config/syllabus-meta.js';
+import { getDuePileItems } from './spaced-repetition.js';
+import type { ChapterNumber, KLevel, Question } from './types/question.js';
+import type { QuestionProgress, UserProgressState } from './types/progress.js';
 
 export interface MasteryScore {
   id: string;

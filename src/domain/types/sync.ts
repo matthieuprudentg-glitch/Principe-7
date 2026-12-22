@@ -1,4 +1,4 @@
-import type { UserProgressState } from './progress';
+import type { UserProgressState } from './progress.js';
 
 export const CURRENT_SCHEMA_VERSION = 1;
 

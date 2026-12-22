@@ -1,12 +1,12 @@
-import type { Clock } from './clock';
-import type { ChapterNumber } from './types/question';
+import type { Clock } from './clock.js';
+import type { ChapterNumber } from './types/question.js';
 import type {
   BadgeTier,
   SecretBadgeId,
   UserProgressState,
   UserSettings,
-} from './types/progress';
-import { CURRENT_SCHEMA_VERSION } from './types/sync';
+} from './types/progress.js';
+import { CURRENT_SCHEMA_VERSION } from './types/sync.js';
 
 export const ALL_CHAPTERS: readonly ChapterNumber[] = [1, 2, 3, 4, 5, 6] as const;
 

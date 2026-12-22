@@ -1,14 +1,14 @@
-import type { Clock } from './clock';
-import { computeAllChapterBadges, isGoldExamPassed } from './mastery-badges';
+import type { Clock } from './clock.js';
+import { computeAllChapterBadges, isGoldExamPassed } from './mastery-badges.js';
 import {
   addOrResetToErrorPile,
   advanceSrsOnCorrect,
   getDuePileItems,
-} from './spaced-repetition';
-import { isAnswerCorrect } from './state-factory';
-import { recordDailyAnswer } from './streak-engine';
-import type { ChapterNumber, Language, Question } from './types/question';
-import type { ExamAttemptSummary, QuestionProgress, UserProgressState } from './types/progress';
+} from './spaced-repetition.js';
+import { isAnswerCorrect } from './state-factory.js';
+import { recordDailyAnswer } from './streak-engine.js';
+import type { ChapterNumber, Language, Question } from './types/question.js';
+import type { ExamAttemptSummary, QuestionProgress, UserProgressState } from './types/progress.js';
 
 export interface AnswerQuizParams {
   state: UserProgressState;
