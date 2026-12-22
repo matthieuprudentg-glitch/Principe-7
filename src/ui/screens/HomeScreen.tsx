@@ -1,4 +1,5 @@
 import React from 'react';
+import logoPrincipe7 from '../../assets/logo-principe7.jpg';
 import {
   BookOpen,
   ClipboardCheck,
@@ -70,12 +71,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <header className="px-4 pt-3 pb-1 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2">
             <div
-              aria-label="Emplacement logo"
-              className="w-10 h-8 rounded-[6px] border-2 border-dashed border-[var(--ink)] bg-[var(--surface-lowest)] flex items-center justify-center"
+              aria-label="Logo Principe 7"
+              className="w-10 h-10 rounded-[8px] border-2 border-[var(--ink)] bg-[#fdf3d7] overflow-hidden shrink-0"
             >
-              <span className="font-label text-[10px] font-semibold text-[var(--on-surface-variant)]">
-                LOGO
-              </span>
+              <img
+                src={logoPrincipe7}
+                alt="Principe 7"
+                className="w-full h-full object-cover"
+                draggable={false}
+              />
             </div>
             <div className="flex flex-col">
               <h1 className="font-headline text-[21px] leading-none">Principe 7</h1>
@@ -274,12 +278,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <header className="px-4 pt-3 pb-1 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5">
           <div
-            aria-label="Emplacement logo"
-            className="w-11 h-9 rounded-[6px] border-2 border-dashed border-[var(--ink)] bg-[var(--surface-lowest)] flex items-center justify-center"
+            aria-label="Logo Principe 7"
+            className="w-11 h-11 rounded-[10px] border-2 border-[var(--ink)] bg-[#fdf3d7] overflow-hidden shrink-0 comic-card-sm"
           >
-            <span className="font-label text-[10px] font-semibold text-[var(--on-surface-variant)]">
-              LOGO
-            </span>
+            <img
+              src={logoPrincipe7}
+              alt="Principe 7"
+              className="w-full h-full object-cover"
+              draggable={false}
+            />
           </div>
           <div className="flex flex-col">
             <h1 className="font-headline text-[22px] leading-none">Principe 7</h1>
