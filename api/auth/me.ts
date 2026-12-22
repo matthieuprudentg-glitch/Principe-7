@@ -1,14 +1,17 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSessionFromRequest } from '../_lib/auth.js';
+import { clearSessionCookie, getAuthenticatedSession } from '../_lib/auth.js';
+import { METHOD_NOT_ALLOWED, withErrors } from '../_lib/http.js';
 
-export default function handler(req: VercelRequest, res: VercelResponse): void {
+async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method !== 'GET') {
-    res.status(405).json({ error: 'Method not allowed' });
+    res.status(405).json({ error: METHOD_NOT_ALLOWED });
     return;
   }
 
-  const session = getSessionFromRequest(req);
+  const session = await getAuthenticatedSession(req);
   if (!session) {
+    // Cookie périmé ou compte supprimé : on le retire pour ne pas rester « connecté » à tort.
+    if (req.headers.cookie?.includes('istqb_session=')) clearSessionCookie(res);
     res.status(200).json({ authenticated: false, user: null });
     return;
   }
@@ -18,3 +21,5 @@ export default function handler(req: VercelRequest, res: VercelResponse): void {
     user: { id: session.userId, email: session.email },
   });
 }
+
+export default withErrors(handler);

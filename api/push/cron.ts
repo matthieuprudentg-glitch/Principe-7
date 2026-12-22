@@ -3,21 +3,31 @@ import { FakeClock } from '../../src/domain/clock.js';
 import { evaluateNotificationTrigger } from '../../src/domain/notification-scheduler.js';
 import { userProgressStateSchema } from '../../src/domain/sync-merge.js';
 import { getDb } from '../_lib/db.js';
+import { withErrors } from '../_lib/http.js';
 import { sendAdaptivePushNotification } from '../_lib/web-push.js';
 
 /**
- * Hourly scheduled job (vercel.json crons) that evaluates adaptive notification rules
- * per subscribed user (7-day learning phase, strict 22h-8h silence, daily goal check,
- * habitual weekday hour) and dispatches generic privacy-safe Web Push reminders.
+ * Tâche planifiée (vercel.json, une fois par jour sur le plan Hobby) :
+ * évalue les règles de rappel de chaque abonné (première semaine silencieuse, silence de 22 h à 8 h,
+ * objectif du jour déjà validé, heure habituelle déjà passée) et envoie un rappel push générique.
+ * Elle nettoie aussi les données expirées (limitation de débit, jetons de connexion).
  */
-export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && req.headers.authorization !== `Bearer ${cronSecret}`) {
-    res.status(401).json({ error: 'Unauthorized' });
+  if (!cronSecret) {
+    res.status(500).json({ error: 'CRON_SECRET manquant.' });
+    return;
+  }
+  if (req.headers.authorization !== `Bearer ${cronSecret}`) {
+    res.status(401).json({ error: 'Accès refusé.' });
     return;
   }
 
   const sql = getDb();
+
+  await sql`DELETE FROM rate_limits WHERE window_reset_at < NOW() - INTERVAL '1 day'`;
+  await sql`DELETE FROM magic_link_tokens WHERE expires_at < NOW() - INTERVAL '1 day'`;
+
   const rows = await sql`
     SELECT
       ps.id,
@@ -49,7 +59,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     const parsedState = userProgressStateSchema.safeParse(row.state_json);
     if (!parsedState.success) continue;
 
-    // Evaluate rules in the subscriber's own local timezone
+    // Règles évaluées dans le fuseau de l'abonné
     const userClock = new FakeClock(nowIso, row.tz_offset_minutes);
     const todayKey = userClock.localDateKey();
     if (row.last_notified_date === todayKey) continue;
@@ -78,3 +88,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   res.status(200).json({ ok: true, checked: rows.length, sent: sentCount, cleaned: cleanedCount });
 }
+
+export default withErrors(handler);

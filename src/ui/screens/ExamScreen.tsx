@@ -54,7 +54,7 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
   onExit,
   onHaptic,
 }) => {
-  const [language, setLanguage] = useState<Language>('fr');
+  const language: Language = 'en';
   const [mode, setMode] = useState<ExamMode>('official_shuffled');
   const [selectedSeries, setSelectedSeries] = useState<string>('');
   const [heartsEnabled, setHeartsEnabled] = useState(false);
@@ -143,37 +143,11 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
         </header>
 
         <main className="flex-1 min-h-0 flex flex-col justify-between gap-2">
-          {/* Language selection: FR 60 min vs EN 75 min */}
-          <section className="p-3 rounded-[14px] comic-card-sm bg-[var(--surface-lowest)] flex flex-col gap-2">
+          <section className="p-3 rounded-[14px] comic-card-sm bg-[var(--surface-lowest)] flex flex-col gap-1">
+            <span className="font-bold text-[14px]">75 minutes · 40 questions</span>
             <span className="font-label text-[11px] text-[var(--on-surface-variant)]">
-              Langue de l'épreuve (verrouillée pendant l'examen)
+              Questions en anglais (version officielle). Temps allongé prévu pour les non-anglophones.
             </span>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setLanguage('fr')}
-                className={`p-2.5 rounded-[10px] border-2 border-[var(--ink)] flex flex-col items-start ${
-                  language === 'fr'
-                    ? 'bg-[var(--secondary-container)] text-[var(--on-secondary-container)]'
-                    : 'bg-[var(--surface-low)]'
-                }`}
-              >
-                <span className="font-bold text-[15px]">Français</span>
-                <span className="font-label text-[10px]">60 minutes · 40 Q</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`p-2.5 rounded-[10px] border-2 border-[var(--ink)] flex flex-col items-start ${
-                  language === 'en'
-                    ? 'bg-[var(--secondary-container)] text-[var(--on-secondary-container)]'
-                    : 'bg-[var(--surface-low)]'
-                }`}
-              >
-                <span className="font-bold text-[15px]">English</span>
-                <span className="font-label text-[10px]">75 min (non-native)</span>
-              </button>
-            </div>
           </section>
 
           {/* Mode: Official shuffled vs Official series */}
@@ -274,7 +248,7 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
           disabled={allQuestions.length === 0}
           className="w-full py-3 rounded-[14px] comic-btn bg-[var(--primary)] text-[var(--on-primary)] font-headline text-[21px] disabled:opacity-50"
         >
-          {language === 'en' ? 'Start Mock Exam (75 min)' : 'Lancer l\'examen (60 min)'}
+          Lancer l'examen (75 min)
         </button>
       </div>
     );
@@ -282,7 +256,7 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
 
   // 2. Result & Full Correction Review screen
   if (resultDetail) {
-    const isEn = language === 'en';
+    const isEn = false; // interface toujours en français, questions en anglais
     if (reviewIndex !== null) {
       const item = resultDetail.questionResults[reviewIndex];
       const q = item ? questionMap.get(item.questionId) : undefined;
@@ -312,11 +286,43 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
             <main className="flex-1 min-h-0 p-3 rounded-[16px] comic-card bg-[var(--surface-lowest)] flex flex-col gap-1.5 overflow-hidden">
               <AutoFitBox fitKey={`rev-${q.id}`} minFontPx={9.5} maxFontPx={13.5}>
                 <RichText text={q.enonce[language]} compact />
-                <div className="mt-2 pt-2 border-t border-[var(--outline-variant)]">
-                  <p className="font-bold text-[12px] mb-1">
-                    {isEn ? 'Official explanation' : 'Correction officielle'} (Sec. {q.source.section} · p. {q.source.page})
+                {q.media && (
+                  <div className="mt-1.5">
+                    <DiagramViewer mediaKey={q.media} alt={`Schéma ${q.id}`} />
+                  </div>
+                )}
+                <div className="mt-2 pt-2 border-t border-[var(--outline-variant)] flex flex-col gap-1">
+                  <p className="font-bold text-[12px]">
+                    Correction officielle (Sec. {q.source.section} · p. {q.source.page})
                   </p>
-                  <RichText text={q.explication[language]} compact />
+                  {(() => {
+                    const correctOpts = q.options.filter((o) => item.correctIds.includes(o.id));
+                    const wrongOpts = q.options.filter(
+                      (o) => item.selectedIds.includes(o.id) && !item.correctIds.includes(o.id)
+                    );
+                    const hasDetailedWhy = correctOpts.every(
+                      (o) => !/official ISTQB answer key\.$/i.test(o.pourquoi[language])
+                    );
+                    if (!hasDetailedWhy) {
+                      return <RichText text={q.explication[language]} compact />;
+                    }
+                    return (
+                      <div className="flex flex-col gap-1">
+                        {correctOpts.map((opt) => (
+                          <p key={opt.id} className="text-pretty">
+                            <strong className="font-bold">Bonne réponse ({opt.texte[language]}) : </strong>
+                            {opt.pourquoi[language]}
+                          </p>
+                        ))}
+                        {wrongOpts.map((opt) => (
+                          <p key={opt.id} className="text-pretty text-[var(--error)]">
+                            <strong className="font-bold">Ton choix ({opt.texte[language]}) : </strong>
+                            {opt.pourquoi[language]}
+                          </p>
+                        ))}
+                      </div>
+                    );
+                  })()}
                 </div>
               </AutoFitBox>
             </main>
@@ -462,7 +468,7 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
   // 3. Active Exam Runner (strictly locked to activeExam.language!)
   if (!activeExam) return null;
   const examLang = activeExam.language;
-  const isEn = examLang === 'en';
+  const isEn = false; // interface toujours en français, questions en anglais
   const currentQId = activeExam.questionIds[activeExam.currentIndex]!;
   const currentQ = questionMap.get(currentQId);
   if (!currentQ) return null;

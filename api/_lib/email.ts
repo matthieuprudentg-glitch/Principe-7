@@ -37,14 +37,14 @@ export async function sendMagicLinkEmail({
   const payload = JSON.stringify({
     from,
     to: [to],
-    subject: 'Votre lien de connexion Principe 7',
+    subject: 'Ton lien de connexion Principe 7',
     text: [
       'Bonjour,',
       '',
-      'Cliquez sur ce lien à usage unique (valable 15 minutes) pour synchroniser votre progression ISTQB Fondation sur Principe 7 :',
+      'Ce lien (valable 15 min, usage unique) synchronise ta progression sur Principe 7 :',
       magicUrl,
       '',
-      'Si vous n\'avez pas demandé ce lien, vous pouvez ignorer ce message.',
+      'Tu n\'as rien demandé ? Ignore ce message.',
     ].join('\n'),
   });
 

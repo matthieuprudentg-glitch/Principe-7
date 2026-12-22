@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { systemClock } from './domain/clock';
 import { buildAdaptiveSession, computeAdaptiveProfile } from './domain/adaptive-engine';
 import { shuffleArray } from './domain/exam-engine';
@@ -95,14 +95,33 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
     typeof navigator !== 'undefined' ? !navigator.onLine : false
   );
   const [hydrated, setHydrated] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const stateRef = useRef<UserProgressState>(state);
 
   const { fire: haptic } = useAppHaptics(state.settings.hapticsEnabled);
 
   // Persist helper
   const commitState = useCallback((next: UserProgressState, markDirty = true) => {
+    stateRef.current = next;
     setState(next);
-    void saveLocalProgress(next, markDirty);
+    void saveLocalProgress(next, markDirty).catch(() => {
+      setNotice('Sauvegarde locale impossible : espace de stockage plein ou bloqué.');
+    });
   }, []);
+
+  // Fusionne la réponse du serveur avec l'état LOCAL ACTUEL (et non avec un instantané périmé) :
+  // les réponses données pendant la synchronisation ne sont jamais écrasées.
+  const applyRemoteState = useCallback(
+    async (remote: UserProgressState, snapshot: UserProgressState) => {
+      const changedMeanwhile = stateRef.current !== snapshot;
+      const merged = mergeProgressStates(stateRef.current, remote);
+      stateRef.current = merged;
+      setState(merged);
+      await saveLocalProgress(merged, changedMeanwhile);
+      if (!changedMeanwhile) await clearSyncDirty();
+    },
+    []
+  );
 
   // Hydrate from IndexedDB + request persistent storage + verify magic_token if present
   useEffect(() => {
@@ -119,6 +138,7 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
         : createInitialProgressState(systemClock);
 
       if (mounted) {
+        stateRef.current = current;
         setState(current);
         setActiveExam(localExam);
         setHydrated(true);
@@ -127,20 +147,36 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
       // Check magic_token in URL
       const params = new URLSearchParams(window.location.search);
       const magicToken = params.get('magic_token');
-      if (magicToken && navigator.onLine) {
-        try {
-          const verifiedUser = await verifyMagicToken(magicToken);
-          window.history.replaceState({}, '', window.location.pathname);
-          if (mounted) setUser(verifiedUser);
-          const merged = await syncPushProgress(current);
-          if (mounted) {
-            setState(merged);
-            await saveLocalProgress(merged, false);
-            await clearSyncDirty();
+      if (magicToken) {
+        window.history.replaceState({}, '', window.location.pathname);
+        if (!navigator.onLine) {
+          if (mounted) setNotice('Connexion requise pour ouvrir le lien. Rouvre-le en ligne.');
+        } else {
+          let verifiedUser: AuthUser | null = null;
+          try {
+            verifiedUser = await verifyMagicToken(magicToken);
+          } catch (err) {
+            if (mounted) {
+              setNotice(
+                err instanceof Error && err.message
+                  ? err.message
+                  : 'Connexion impossible. Demande un nouveau lien.'
+              );
+            }
           }
-          return;
-        } catch {
-          window.history.replaceState({}, '', window.location.pathname);
+          if (verifiedUser) {
+            if (mounted) setUser(verifiedUser);
+            try {
+              const merged = await syncPushProgress(current);
+              if (mounted) await applyRemoteState(merged, current);
+              if (mounted) setNotice('Connecté. Progression synchronisée.');
+            } catch {
+              if (mounted) {
+                setNotice('Connecté, mais la synchronisation a échoué. Réessaie dans Paramètres.');
+              }
+            }
+            return;
+          }
         }
       }
 
@@ -153,11 +189,7 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
             const remote = await syncPullProgress();
             const merged = remote ? mergeProgressStates(current, remote) : current;
             const pushed = await syncPushProgress(merged);
-            if (mounted) {
-              setState(pushed);
-              await saveLocalProgress(pushed, false);
-              await clearSyncDirty();
-            }
+            if (mounted) await applyRemoteState(pushed, current);
           } catch {
             // Stay local-first without interrupting user
           }
@@ -168,19 +200,16 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [applyRemoteState]);
 
   // Online/offline listeners + automatic background sync on reconnect
   useEffect(() => {
     const onOnline = () => {
       setIsOffline(false);
       if (user) {
-        void syncPushProgress(state)
-          .then((merged) => {
-            setState(merged);
-            return saveLocalProgress(merged, false);
-          })
-          .then(() => clearSyncDirty())
+        const snapshot = stateRef.current;
+        void syncPushProgress(snapshot)
+          .then((merged) => applyRemoteState(merged, snapshot))
           .catch(() => undefined);
       }
     };
@@ -191,7 +220,7 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
     };
-  }, [user, state]);
+  }, [user, applyRemoteState]);
 
   // Apply theme & animations class to <html>
   const prefersDark =
@@ -339,11 +368,12 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
     void saveActiveExam(exam);
   }, []);
 
-  const handleToggleNotifications = async (enabled: boolean) => {
+  const handleToggleNotifications = async (enabled: boolean): Promise<string | null> => {
     if (!enabled) {
+      const current = stateRef.current;
       commitState({
-        ...state,
-        settings: { ...state.settings, notificationsEnabled: false },
+        ...current,
+        settings: { ...current.settings, notificationsEnabled: false },
         updatedAtMs: systemClock.nowMs(),
       });
       try {
@@ -353,36 +383,40 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
         await sub?.unsubscribe();
         await unsubscribePushOnServer(endpoint);
       } catch {
-        // Offline or unsupported push manager
+        // Hors ligne ou push non pris en charge
       }
-      return;
+      return null;
     }
 
     if (typeof Notification === 'undefined' || !('serviceWorker' in navigator)) {
-      return;
+      return 'Rappels non pris en charge sur cet appareil.';
     }
-    const perm = await Notification.requestPermission();
-    if (perm !== 'granted') return;
+    if (!user) return 'Connecte-toi pour activer les rappels.';
+    if (!navigator.onLine) return 'Connexion requise pour activer les rappels.';
+    const vapidKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
+    if (!vapidKey) return 'Rappels indisponibles pour le moment.';
 
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') return 'Notifications refusées dans le navigateur.';
+
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: vapidKey,
+      });
+      await subscribePushOnServer(sub);
+    } catch {
+      return 'Activation impossible. Réessaie en ligne.';
+    }
+
+    const current = stateRef.current;
     commitState({
-      ...state,
-      settings: { ...state.settings, notificationsEnabled: true },
+      ...current,
+      settings: { ...current.settings, notificationsEnabled: true },
       updatedAtMs: systemClock.nowMs(),
     });
-
-    const vapidKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
-    if (vapidKey && navigator.onLine) {
-      try {
-        const reg = await navigator.serviceWorker.ready;
-        const sub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: vapidKey,
-        });
-        await subscribePushOnServer(sub);
-      } catch {
-        // Subscription will retry when online
-      }
-    }
+    return null;
   };
 
   if (!hydrated) {
@@ -400,7 +434,6 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
         mode={view.mode}
         title={view.title}
         questions={view.questions}
-        initialLanguage={state.settings.preferredTrainingLanguage}
         heartsEnabled={view.heartsEnabled}
         dueTomorrowCount={dueTomorrowCount}
         onHaptic={haptic}
@@ -483,6 +516,22 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
   // Main 4-tab zero-scroll shell
   return (
     <div className="h-[100dvh] w-full max-w-[430px] mx-auto flex flex-col justify-between bg-[var(--background)] overflow-hidden">
+      {notice && (
+        <div
+          role="status"
+          className="fixed top-2 inset-x-2 max-w-[414px] mx-auto z-50 px-3 py-2 rounded-[12px] border-2 border-[var(--ink)] bg-[var(--tertiary-container)] text-[var(--on-tertiary-container)] text-[13px] font-bold flex items-start justify-between gap-2"
+        >
+          <span>{notice}</span>
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            aria-label="Fermer le message"
+            className="font-label text-[12px] underline shrink-0"
+          >
+            Fermer
+          </button>
+        </div>
+      )}
       {tab === 'home' && (
         <HomeScreen
           layout={state.settings.homeLayout}
@@ -566,17 +615,18 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
             return res.message;
           }}
           onLogout={async () => {
+            if (state.settings.notificationsEnabled) await handleToggleNotifications(false);
             await logoutAccount();
             setUser(null);
           }}
           onSyncNow={async () => {
             try {
-              const merged = await syncPushProgress(state);
-              commitState(merged, false);
-              await clearSyncDirty();
+              const snapshot = stateRef.current;
+              const merged = await syncPushProgress(snapshot);
+              await applyRemoteState(merged, snapshot);
               return 'Synchronisation terminée.';
             } catch (err) {
-              return err instanceof Error ? err.message : 'Échec de synchronisation.';
+              return err instanceof Error ? err.message : 'Synchronisation impossible.';
             }
           }}
           onExportJson={() => {
@@ -598,12 +648,15 @@ export const App: React.FC<{ offlineReady: boolean }> = ({ offlineReady }) => {
           }}
           onDeleteAccount={async () => {
             if (user) {
-              await deleteAccountGdpr().catch(() => undefined);
+              // Si le serveur échoue (hors ligne...), l'erreur remonte : rien n'est effacé en local.
+              await deleteAccountGdpr();
               setUser(null);
             }
             await clearAllLocalData();
             setActiveExam(null);
-            setState(createInitialProgressState(systemClock));
+            const fresh = createInitialProgressState(systemClock);
+            stateRef.current = fresh;
+            setState(fresh);
           }}
         />
       )}

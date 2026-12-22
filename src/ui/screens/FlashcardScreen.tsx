@@ -168,8 +168,8 @@ export const FlashcardScreen: React.FC<FlashcardScreenProps> = ({
             <Hand className="w-4 h-4" />
             <span className="font-label text-[11px]">
               {showingDefinition
-                ? 'Cliquer pour voir le mot-clé'
-                : 'Cliquer pour voir la définition'}
+                ? 'Touche pour voir le mot-clé'
+                : 'Touche pour voir la définition'}
             </span>
           </div>
         </button>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310">
+  <rect width="640" height="310" fill="#FFFFFF"/>
+
+  <!-- Formula -->
+  <text x="230" y="34" text-anchor="end" font-family="serif" font-size="17" font-style="italic" fill="#1E1410">E(n) =</text>
+  <text x="345" y="22" text-anchor="middle" font-family="serif" font-size="16" fill="#1E1410">3 * A(n - 1) + A(n - 2)</text>
+  <line x1="242" y1="29" x2="448" y2="29" stroke="#1E1410" stroke-width="1.6"/>
+  <text x="345" y="47" text-anchor="middle" font-family="serif" font-size="16" fill="#1E1410">4</text>
+
+  <!-- Title -->
+  <text x="320" y="74" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#1E1410">Estimated and actual effort (in person-days)</text>
+
+  <!-- Gridlines 0..13 (y from 250 down to 94, step 12px per unit) -->
+  <g stroke="#D6CEC8" stroke-width="1">
+    <line x1="56" y1="250" x2="606" y2="250" stroke="#1E1410" stroke-width="1.5"/>
+    <line x1="56" y1="238" x2="606" y2="238"/>
+    <line x1="56" y1="226" x2="606" y2="226"/>
+    <line x1="56" y1="214" x2="606" y2="214"/>
+    <line x1="56" y1="202" x2="606" y2="202"/>
+    <line x1="56" y1="190" x2="606" y2="190"/>
+    <line x1="56" y1="178" x2="606" y2="178"/>
+    <line x1="56" y1="166" x2="606" y2="166"/>
+    <line x1="56" y1="154" x2="606" y2="154"/>
+    <line x1="56" y1="142" x2="606" y2="142"/>
+    <line x1="56" y1="130" x2="606" y2="130"/>
+    <line x1="56" y1="118" x2="606" y2="118"/>
+    <line x1="56" y1="106" x2="606" y2="106"/>
+    <line x1="56" y1="94" x2="606" y2="94"/>
+  </g>
+
+  <!-- Y-axis labels -->
+  <g font-family="sans-serif" font-size="11" fill="#54453E" text-anchor="end">
+    <text x="48" y="254">0</text>
+    <text x="48" y="242">1</text>
+    <text x="48" y="230">2</text>
+    <text x="48" y="218">3</text>
+    <text x="48" y="206">4</text>
+    <text x="48" y="194">5</text>
+    <text x="48" y="182">6</text>
+    <text x="48" y="170">7</text>
+    <text x="48" y="158">8</text>
+    <text x="48" y="146">9</text>
+    <text x="48" y="134">10</text>
+    <text x="48" y="122">11</text>
+    <text x="48" y="110">12</text>
+    <text x="48" y="98">13</text>
+  </g>
+
+  <!-- Bars: Estimated (#1E1410) and Actual (#A89F99) -->
+  <!-- Iteration #1: Est=8 (96px), Act=7 (84px) -->
+  <rect x="92" y="154" width="32" height="96" fill="#1E1410"/>
+  <rect x="128" y="166" width="32" height="84" fill="#A89F99"/>
+  <text x="126" y="268" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E1410">Iteration #1</text>
+
+  <!-- Iteration #2: Est=7 (84px), Act=12 (144px) -->
+  <rect x="228" y="166" width="32" height="84" fill="#1E1410"/>
+  <rect x="264" y="106" width="32" height="144" fill="#A89F99"/>
+  <text x="262" y="268" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E1410">Iteration #2</text>
+
+  <!-- Iteration #3: Est=10.75 (129px), Act=8 (96px) -->
+  <rect x="364" y="121" width="32" height="129" fill="#1E1410"/>
+  <rect x="400" y="154" width="32" height="96" fill="#A89F99"/>
+  <text x="398" y="268" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E1410">Iteration #3</text>
+
+  <!-- Iteration #4: Est=9 (108px), Act=6 (72px) -->
+  <rect x="500" y="142" width="32" height="108" fill="#1E1410"/>
+  <rect x="536" y="178" width="32" height="72" fill="#A89F99"/>
+  <text x="534" y="268" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E1410">Iteration #4</text>
+
+  <!-- Legend -->
+  <rect x="235" y="286" width="12" height="12" fill="#1E1410"/>
+  <text x="253" y="296" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E1410">Estimated</text>
+  <rect x="335" y="286" width="12" height="12" fill="#A89F99"/>
+  <text x="353" y="296" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E1410">Actual</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E1410"/>
+    </marker>
+  </defs>
+  <rect width="360" height="300" fill="#FFFFFF"/>
+
+  <!-- Nodes -->
+  <circle cx="155" cy="30" r="20" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <circle cx="155" cy="96" r="20" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <circle cx="88" cy="154" r="20" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <circle cx="212" cy="154" r="20" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <circle cx="155" cy="212" r="20" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <circle cx="268" cy="212" r="20" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <circle cx="212" cy="270" r="20" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+
+  <!-- 1 -> 2 -->
+  <line x1="155" y1="50" x2="155" y2="74" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2 -> 3 (inner curve) -->
+  <path d="M 155 116 Q 152 152 110 154" fill="none" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3 -> 2 (outer curve) -->
+  <path d="M 78 136 Q 82 96 133 96" fill="none" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2 -> 4 -->
+  <line x1="170" y1="110" x2="196" y2="138" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4 -> 5 -->
+  <line x1="198" y1="168" x2="171" y2="196" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4 -> 6 -->
+  <line x1="226" y1="168" x2="252" y2="196" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 5 -> 7 -->
+  <line x1="169" y1="226" x2="196" y2="254" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 6 -> 7 -->
+  <line x1="254" y1="226" x2="228" y2="254" stroke="#1E1410" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

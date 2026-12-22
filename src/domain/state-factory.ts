@@ -32,7 +32,7 @@ export function createDefaultSettings(): UserSettings {
     animationsEnabled: true,
     hapticsEnabled: true,
     notificationsEnabled: false,
-    preferredTrainingLanguage: 'fr',
+    preferredTrainingLanguage: 'en',
   };
 }
 

@@ -8,6 +8,9 @@ CREATE TABLE IF NOT EXISTS users (
   last_login_at TIMESTAMPTZ
 );
 
+-- Migration (bases existantes) : révocation des sessions à la déconnexion
+ALTER TABLE users ADD COLUMN IF NOT EXISTS session_epoch INTEGER NOT NULL DEFAULT 0;
+
 CREATE TABLE IF NOT EXISTS magic_link_tokens (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email TEXT NOT NULL,

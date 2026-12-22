@@ -11,7 +11,6 @@ import {
   XCircle,
 } from 'lucide-react';
 import { shuffleArray } from '../../domain/exam-engine';
-import { isAnswerCorrect } from '../../domain/state-factory';
 import type { Language, Question } from '../../domain/types/question';
 import { RichText } from '../../lib/rich-text';
 import { AutoFitBox } from '../components/AutoFitBox';
@@ -24,7 +23,6 @@ interface QuizSessionScreenProps {
   mode: QuizModeKind;
   title: string;
   questions: Question[];
-  initialLanguage: Language;
   heartsEnabled: boolean;
   onAnswer: (question: Question, selectedIds: string[], lang: Language) => {
     isCorrect: boolean;
@@ -45,7 +43,6 @@ export const QuizSessionScreen: React.FC<QuizSessionScreenProps> = ({
   mode,
   title,
   questions,
-  initialLanguage,
   heartsEnabled,
   onAnswer,
   onMarkGuessed,
@@ -56,7 +53,7 @@ export const QuizSessionScreen: React.FC<QuizSessionScreenProps> = ({
   dueTomorrowCount,
 }) => {
   const [index, setIndex] = useState(0);
-  const [lang, setLang] = useState<Language>(initialLanguage);
+  const lang: Language = 'en';
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [eliminatedIds, setEliminatedIds] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -167,7 +164,7 @@ export const QuizSessionScreen: React.FC<QuizSessionScreenProps> = ({
                     : 'bg-[var(--error-container)] text-[var(--on-error-container)]'
                 }`}
               >
-                {pct >= 85 ? 'Épreuve Or validée (>= 85 %)' : 'Seuil Or non atteint (85 % requis)'}
+                {pct >= 85 ? 'Épreuve Or validée (≥ 85 %)' : 'Seuil Or non atteint (85 % requis)'}
               </span>
             )}
             <p className="text-[13px] text-[var(--on-surface-variant)]">
@@ -351,16 +348,6 @@ export const QuizSessionScreen: React.FC<QuizSessionScreenProps> = ({
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => {
-                onHaptic('tap');
-                setLang((l) => (l === 'fr' ? 'en' : 'fr'));
-              }}
-              className="px-2 py-1 rounded-[6px] comic-btn-sm bg-[var(--surface-lowest)] font-label text-[11px] font-semibold"
-            >
-              {lang === 'fr' ? 'FR / EN' : 'EN / FR'}
-            </button>
-            <button
-              type="button"
               onClick={() => setShowReport(true)}
               aria-label="Signaler cette question"
               className="w-8 h-8 rounded-[6px] comic-btn-sm bg-[var(--surface-lowest)] text-[var(--on-surface-variant)] flex items-center justify-center"
@@ -528,8 +515,25 @@ export const QuizSessionScreen: React.FC<QuizSessionScreenProps> = ({
                       Sec. {currentQuestion.source.section} · p. {currentQuestion.source.page}
                     </span>
                   </div>
-                  <AutoFitBox fitKey={`${currentQuestion.id}-${lang}-exp`} minFontPx={10} maxFontPx={14}>
-                    <RichText text={currentQuestion.explication[lang]} compact />
+                  <AutoFitBox fitKey={`${currentQuestion.id}-${lang}-exp`} minFontPx={9.5} maxFontPx={14}>
+                    {correctOptions.every((o) => !/official ISTQB answer key\.$/i.test(o.pourquoi[lang])) ? (
+                      <div className="flex flex-col gap-1.5">
+                        {correctOptions.map((opt) => (
+                          <p key={opt.id} className="text-pretty">
+                            <strong className="font-bold">Bonne réponse : </strong>
+                            {opt.pourquoi[lang]}
+                          </p>
+                        ))}
+                        {wrongChosenOptions.map((opt) => (
+                          <p key={opt.id} className="text-pretty text-[var(--error)]">
+                            <strong className="font-bold">Ton choix : </strong>
+                            {opt.pourquoi[lang]}
+                          </p>
+                        ))}
+                      </div>
+                    ) : (
+                      <RichText text={currentQuestion.explication[lang]} compact />
+                    )}
                     <p className="font-label text-[10px] text-[var(--on-surface-variant)] mt-1">
                       Source : {currentQuestion.serie_officielle} ({currentQuestion.objectif})
                     </p>
@@ -542,7 +546,7 @@ export const QuizSessionScreen: React.FC<QuizSessionScreenProps> = ({
                 <AutoFitBox fitKey={`${currentQuestion.id}-${lang}-why`} minFontPx={9.5} maxFontPx={12.5}>
                   <div className="flex flex-col gap-1.5">
                     {shuffledOptions.map((opt, idx) => {
-                      const isRight = isAnswerCorrect([opt.id], [opt.id]) && currentQuestion.bonnes_reponses.includes(opt.id);
+                      const isRight = currentQuestion.bonnes_reponses.includes(opt.id);
                       return (
                         <div
                           key={opt.id}

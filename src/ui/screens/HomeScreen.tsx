@@ -85,7 +85,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <h1 className="font-headline text-[21px] leading-none">Principe 7</h1>
               {offlineReady && (
                 <span className="font-label text-[9px] text-[var(--secondary)] font-semibold">
-                  {isOffline ? 'Mode avion actif' : 'Prêt hors ligne'}
+                  {isOffline ? 'Hors ligne' : 'Prêt hors ligne'}
                 </span>
               )}
             </div>
@@ -232,7 +232,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <ClipboardCheck className="w-4 h-4 text-[var(--primary)]" /> Examen blanc
                 </span>
                 <span className="font-label text-[11px] tabular-nums text-[var(--on-surface-variant)]">
-                  40 Q · FR/EN
+                  40 Q · 75 min
                 </span>
               </button>
 

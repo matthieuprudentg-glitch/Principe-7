@@ -17,10 +17,10 @@ Pas d'XP, pas de grades, pas de niveaux de joueur, pas de sons et pas d'appui lo
 ## Modes de révision
 
 - **Session du jour** : sélection adaptative (40 % erreurs dues aujourd'hui, 40 % points faibles, 20 % consolidation des acquis anciens), correction immédiate, sans cœurs.
-- **Entraînement** : filtrage par chapitre (1 à 6), objectif d'apprentissage ou niveau cognitif (K1, K2, K3), bascule FR/EN sur la question.
+- **Entraînement** : filtrage par chapitre (1 à 6), objectif d'apprentissage ou niveau cognitif (K1, K2, K3), questions en anglais (versions officielles).
 - **Vider la pile** : répétition espacée sur les erreurs dues aujourd'hui (paliers J+1, J+3, J+7, J+14, retour à J+1 sur erreur, bouton « J'ai deviné » après une bonne réponse).
 - **Défi** : questions mélangées avec 3 cœurs et relance immédiate.
-- **Examen blanc** : langue choisie avant le départ (60 minutes en français ou 75 minutes en anglais), série officielle (A, B, C ou D) ou tirage aléatoire officiel (40 questions, réussite à 26/40, quotas chapitres 8/6/4/11/9/2 et niveaux 8 K1 / 24 K2 / 8 K3), élimination d'options en un clic, marquage, chronomètre sur horloge réelle et reprise après fermeture.
+- **Examen blanc** : 75 minutes (temps allongé non-anglophones), questions en anglais, série officielle (A, B, C ou D) ou tirage aléatoire officiel (40 questions, réussite à 26/40, quotas chapitres 8/6/4/11/9/2 et niveaux 8 K1 / 24 K2 / 8 K3), élimination d'options en un clic, marquage, chronomètre sur horloge réelle et reprise après fermeture.
 - **Express avion** : 5 questions ciblées (~2 minutes).
 - **Flashcards** : 97 mots-clés des chapitres 1 à 6 (incluant les ajouts de la v4.0.1 et la mise à jour ISO/IEC 25010), termes et définitions courtes en français et en anglais.
 
@@ -40,7 +40,7 @@ Usage personnel et non commercial. Toutes les questions, justifications et défi
 - Examens blancs officiels ISTQB CTFL v4.0 (Séries A v1.7, B v1.7, C v1.6, D v1.5), soit 160 questions couvrant les 64 objectifs.
 - Glossaire officiel en ligne de l'ISTQB (`glossary.istqb.org`).
 
-Les manques constatés sur les PDF officiels sont suivis dans [docs/a-verifier.md](docs/a-verifier.md).
+Les questions sont en anglais : aucun PDF officiel français des examens blancs n'est disponible. Les flashcards restent bilingues FR/EN. Les manques constatés sur les PDF officiels sont suivis dans [docs/a-verifier.md](docs/a-verifier.md).
 
 ## Pile technique
 

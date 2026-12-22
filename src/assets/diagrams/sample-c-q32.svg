@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E1410"/>
+    </marker>
+  </defs>
+  <rect width="640" height="200" fill="#FFFFFF"/>
+
+  <!-- Top row: TC 1, TC 2, TC 5, TC 6 -->
+  <rect x="20" y="20" width="120" height="58" rx="12" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="80" y="45" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">TC 1</text>
+  <text x="80" y="65" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E1410">priority: 2</text>
+
+  <rect x="180" y="20" width="120" height="58" rx="12" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="240" y="45" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">TC 2</text>
+  <text x="240" y="65" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E1410">priority: 3</text>
+
+  <rect x="340" y="20" width="120" height="58" rx="12" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="400" y="45" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">TC 5</text>
+  <text x="400" y="65" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E1410">priority: 1</text>
+
+  <rect x="500" y="20" width="120" height="58" rx="12" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="560" y="45" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">TC 6</text>
+  <text x="560" y="65" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E1410">priority: 3</text>
+
+  <!-- Bottom row: TC 3, TC 4, TC 7 -->
+  <rect x="20" y="122" width="120" height="58" rx="12" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="80" y="147" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">TC 3</text>
+  <text x="80" y="167" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E1410">priority: 2</text>
+
+  <rect x="180" y="122" width="120" height="58" rx="12" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="240" y="147" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">TC 4</text>
+  <text x="240" y="167" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E1410">priority: 2</text>
+
+  <rect x="340" y="122" width="120" height="58" rx="12" fill="#FFF8F6" stroke="#1E1410" stroke-width="2.5"/>
+  <text x="400" y="147" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E1410">TC 7</text>
+  <text x="400" y="167" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E1410">priority: 1</text>
+
+  <!-- Arrows -->
+  <line x1="140" y1="49" x2="178" y2="49" stroke="#1E1410" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="300" y1="49" x2="338" y2="49" stroke="#1E1410" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="49" x2="498" y2="49" stroke="#1E1410" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="300" y1="151" x2="338" y2="151" stroke="#1E1410" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="300" y1="151" x2="345" y2="80" stroke="#1E1410" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>

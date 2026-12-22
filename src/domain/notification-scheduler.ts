@@ -78,7 +78,7 @@ export function computeHabitualHoursByWeekday(
  * 2. Silent first week: no notification during the first 7 days since account/profile creation.
  * 3. Strict quiet hours: NEVER between 22:00 and 08:00 local time.
  * 4. Auto-cancel if today's daily goal is already validated.
- * 5. Send at the learned habitual hour for today's weekday (or fallback 18:00 if weekday has no history yet).
+ * 5. Send once the learned habitual hour for today's weekday has passed (fallback 18:00 if no history yet).
  */
 export function evaluateNotificationTrigger(
   state: UserProgressState,
@@ -111,7 +111,8 @@ export function evaluateNotificationTrigger(
   const habitual = computeHabitualHoursByWeekday(state, clock);
   const preferredHour = habitual[dow] ?? 18; // sensible evening default outside quiet hours
 
-  if (currentHour !== preferredHour) {
+  // Le cron ne passe qu'une fois par jour : on envoie dès que l'heure habituelle est passée.
+  if (currentHour < preferredHour) {
     return { shouldSend: false, reason: 'not_preferred_hour', preferredHour };
   }
 

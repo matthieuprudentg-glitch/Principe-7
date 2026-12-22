@@ -10,7 +10,7 @@ interface ReportModalProps {
 }
 
 const REASONS = [
-  'Erreur de traduction ou coquille',
+  'Faute ou coquille dans le texte',
   'Réponse ou explication imprécise',
   'Schéma ou tableau illisible',
   'Référence syllabus à vérifier',
@@ -60,7 +60,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ questionId, language, 
         </div>
 
         <p className="font-label text-[11px] text-[var(--on-surface-variant)]">
-          ID {questionId} · Langue {language.toUpperCase()}
+          ID {questionId}
         </p>
 
         {status === 'sent' ? (
@@ -100,7 +100,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ questionId, language, 
               onChange={(e) => setComment(e.target.value)}
               rows={2}
               maxLength={400}
-              placeholder="Précision facultative..."
+              placeholder="Précision facultative…"
               className="w-full rounded-[10px] border-2 border-[var(--ink)] bg-[var(--surface-low)] p-2 text-[13px] resize-none focus:outline-none"
             />
 
@@ -113,7 +113,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ questionId, language, 
               disabled={status === 'sending'}
               className="w-full py-2.5 rounded-[14px] comic-btn bg-[var(--primary)] text-[var(--on-primary)] font-bold text-[15px] disabled:opacity-60"
             >
-              {status === 'sending' ? 'Envoi...' : 'Envoyer le signalement'}
+              {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le signalement'}
             </button>
           </form>
         )}

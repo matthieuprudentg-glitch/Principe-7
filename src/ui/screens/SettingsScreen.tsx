@@ -15,7 +15,7 @@ interface SettingsScreenProps {
   isOffline: boolean;
   onUpdateGoal: (goal: DailyGoalOption) => void;
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
-  onToggleNotifications: (enabled: boolean) => Promise<void>;
+  onToggleNotifications: (enabled: boolean) => Promise<string | null>;
   onRequestMagicLink: (email: string) => Promise<string>;
   onLogout: () => Promise<void>;
   onSyncNow: () => Promise<string>;
@@ -43,17 +43,74 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [email, setEmail] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notifMsg, setNotifMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleMagicSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatusMsg('Envoi du lien...');
+    if (busy) return;
+    setBusy(true);
+    setStatusMsg('Envoi en cours…');
     try {
       const msg = await onRequestMagicLink(email);
       setStatusMsg(msg);
       setEmail('');
     } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : 'Erreur réseau.');
+      const msg =
+        err instanceof Error && !(err instanceof TypeError) && err.message
+          ? err.message
+          : 'Envoi impossible. Vérifie ta connexion et réessaie.';
+      setStatusMsg(msg);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleToggleNotif = async (enabled: boolean) => {
+    setNotifMsg('');
+    const msg = await onToggleNotifications(enabled);
+    if (msg) setNotifMsg(msg);
+  };
+
+  const handleLogout = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await onLogout();
+    } catch {
+      setStatusMsg('Déconnexion impossible hors ligne. Réessaie en ligne.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSync = async () => {
+    if (busy) return;
+    setBusy(true);
+    setStatusMsg('Synchronisation en cours…');
+    try {
+      setStatusMsg(await onSyncNow());
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await onDeleteAccount();
+      setConfirmDelete(false);
+      setStatusMsg(user ? 'Compte et données supprimés.' : 'Données locales supprimées.');
+    } catch (err) {
+      const msg =
+        err instanceof Error && !(err instanceof TypeError) && err.message
+          ? err.message
+          : 'Suppression impossible. Vérifie ta connexion et réessaie.';
+      setStatusMsg(msg);
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -71,7 +128,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       <header className="flex items-center justify-between shrink-0">
         <h1 className="font-headline text-[26px] leading-none">Paramètres</h1>
         <span className="font-label text-[10px] text-[var(--on-surface-variant)]">
-          {isOffline ? 'Hors ligne' : offlineReady ? 'Prêt hors ligne' : 'En ligne'}
+          {isOffline ? 'Hors ligne' : offlineReady ? 'Prêt hors ligne' : 'Mise en cache…'}
         </span>
       </header>
 
@@ -200,7 +257,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           {/* Toggles: Vibrations, Animations, Push */}
           <section className="p-2.5 rounded-[12px] comic-card-sm bg-[var(--surface-lowest)] flex flex-col gap-2">
             <label className="flex items-center justify-between">
-              <span className="font-bold text-[13px]">Vibrations haptiques (0 son)</span>
+              <span className="font-bold text-[13px]">Vibrations</span>
               <input
                 type="checkbox"
                 checked={settings.hapticsEnabled}
@@ -209,7 +266,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               />
             </label>
             <label className="flex items-center justify-between">
-              <span className="font-bold text-[13px]">Animations courtes</span>
+              <span className="font-bold text-[13px]">Animations</span>
               <input
                 type="checkbox"
                 checked={settings.animationsEnabled}
@@ -219,18 +276,23 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </label>
             <label className="flex items-center justify-between">
               <div className="flex flex-col">
-                <span className="font-bold text-[13px]">Rappels adaptatifs (hors 22h-8h)</span>
+                <span className="font-bold text-[13px]">Rappels quotidiens</span>
                 <span className="font-label text-[9px] text-[var(--on-surface-variant)]">
-                  Silence 7 premiers jours · 0 donnée personnelle
+                  Compte requis · aucun rappel la 1re semaine ni de 22 h à 8 h
                 </span>
               </div>
               <input
                 type="checkbox"
                 checked={settings.notificationsEnabled}
-                onChange={(e) => void onToggleNotifications(e.target.checked)}
+                onChange={(e) => void handleToggleNotif(e.target.checked)}
                 className="w-4 h-4 accent-[var(--primary)]"
               />
             </label>
+            {notifMsg && (
+              <p role="status" className="font-label text-[10px] text-[var(--error)]">
+                {notifMsg}
+              </p>
+            )}
           </section>
         </main>
       )}
@@ -250,7 +312,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   </div>
                   <button
                     type="button"
-                    onClick={() => void onLogout()}
+                    onClick={() => void handleLogout()}
+                    disabled={busy}
                     className="p-2 rounded-[8px] comic-btn-sm bg-[var(--surface-low)]"
                     aria-label="Se déconnecter"
                   >
@@ -259,8 +322,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 </div>
                 <button
                   type="button"
-                  onClick={async () => setStatusMsg(await onSyncNow())}
-                  className="w-full py-2 rounded-[10px] comic-btn-sm bg-[var(--secondary)] text-[var(--on-secondary)] font-bold text-[13px] flex items-center justify-center gap-1.5"
+                  onClick={() => void handleSync()}
+                  disabled={busy}
+                  className="disabled:opacity-60 w-full py-2 rounded-[10px] comic-btn-sm bg-[var(--secondary)] text-[var(--on-secondary)] font-bold text-[13px] flex items-center justify-center gap-1.5"
                 >
                   <RefreshCw className="w-4 h-4" /> Synchroniser maintenant
                 </button>
@@ -268,7 +332,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             ) : (
               <form onSubmit={handleMagicSubmit} className="flex flex-col gap-2">
                 <span className="font-bold text-[13px]">
-                  Mode invité actif (connexion par lien magique)
+                  Mode invité. Connecte-toi par email pour synchroniser.
                 </span>
                 <div className="flex gap-1.5">
                   <input
@@ -281,21 +345,24 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1.5 rounded-[8px] comic-btn-sm bg-[var(--primary)] text-[var(--on-primary)] font-bold text-[13px] flex items-center gap-1"
+                    disabled={busy}
+                    className="disabled:opacity-60 px-3 py-1.5 rounded-[8px] comic-btn-sm bg-[var(--primary)] text-[var(--on-primary)] font-bold text-[13px] flex items-center gap-1"
                   >
-                    <Mail className="w-4 h-4" /> Lien
+                    <Mail className="w-4 h-4" /> Recevoir le lien
                   </button>
                 </div>
               </form>
             )}
             {statusMsg && (
-              <p className="font-label text-[10px] text-[var(--secondary)]">{statusMsg}</p>
+              <p role="status" className="font-label text-[10px] text-[var(--secondary)]">
+                {statusMsg}
+              </p>
             )}
           </section>
 
           {/* JSON Export / Import */}
           <section className="p-3 rounded-[14px] comic-card-sm bg-[var(--surface-lowest)] flex flex-col gap-2">
-            <span className="font-bold text-[13px]">Sauvegarde locale JSON (versionnée)</span>
+            <span className="font-bold text-[13px]">Sauvegarde (fichier JSON)</span>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -344,11 +411,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={async () => {
-                      await onDeleteAccount();
-                      setConfirmDelete(false);
-                      setStatusMsg('Compte et données locales supprimés.');
-                    }}
+                    onClick={() => void handleDelete()}
+                    disabled={busy}
                     className="px-2 py-1 rounded-[6px] border border-[var(--ink)] bg-[var(--error)] text-[var(--on-error)] font-label text-[10px] font-bold"
                   >
                     Supprimer
@@ -365,11 +429,11 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <section className="p-3 rounded-[14px] comic-card-sm bg-[var(--surface-lowest)] flex flex-col gap-1.5">
             <h2 className="font-title font-bold text-[15px]">Sources officielles (usage non commercial)</h2>
             <p>
-              Toutes les questions, réponses, justifications et définitions proviennent exclusivement des publications officielles de l'<strong>ISTQB</strong> (istqb.org) et du <strong>CFTL</strong> (cftl.fr) :
+              Questions, réponses, justifications et définitions proviennent uniquement des publications officielles de l'<strong>ISTQB</strong> (istqb.org) et du <strong>CFTL</strong> (cftl.fr) :
             </p>
             <ul className="list-disc pl-4 space-y-0.5">
               <li>Syllabus Testeur Certifié Niveau Fondation v4.0 (FR) et v4.0.1 (EN, faisant foi).</li>
-              <li>Examens blancs officiels Fondation v4.0 / v4.0.1 (Séries A, B, C, D).</li>
+              <li>Examens blancs officiels Fondation v4.0 (séries A, B, C, D), en anglais.</li>
               <li>Glossaire officiel en ligne de l'ISTQB (glossary.istqb.org).</li>
             </ul>
             <p className="font-label text-[10px] text-[var(--on-surface-variant)]">

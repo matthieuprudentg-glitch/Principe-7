@@ -13,7 +13,7 @@ import type {
 import { CURRENT_SCHEMA_VERSION, type ExportEnvelope } from './types/sync.js';
 
 const srsEntrySchema = z.object({
-  itemId: z.string().min(1),
+  itemId: z.string().min(1).max(64),
   stage: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
   dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   addedAtMs: z.number().int().nonnegative(),
@@ -28,14 +28,14 @@ const questionAttemptSchema = z.object({
 });
 
 const questionProgressSchema = z.object({
-  questionId: z.string().min(1),
+  questionId: z.string().min(1).max(64),
   lastCorrect: z.boolean(),
   lastGuessed: z.boolean(),
   lastAnsweredAtMs: z.number().int().nonnegative(),
   totalAttempts: z.number().int().nonnegative(),
   correctCount: z.number().int().nonnegative(),
   guessedCount: z.number().int().nonnegative(),
-  recentAttempts: z.array(questionAttemptSchema),
+  recentAttempts: z.array(questionAttemptSchema).max(50),
 });
 
 const dailyActivitySchema = z.object({
@@ -46,7 +46,7 @@ const dailyActivitySchema = z.object({
   goalAtDate: z.union([z.literal(10), z.literal(20), z.literal(30)]),
   validated: z.boolean(),
   validatedOffline: z.boolean(),
-  activeHours: z.array(z.number().int().min(0).max(23)),
+  activeHours: z.array(z.number().int().min(0).max(23)).max(24),
 });
 
 const badgeTierSchema = z.enum(['none', 'bronze', 'silver', 'gold']);
@@ -57,13 +57,13 @@ const chapterScoreSchema = z.object({
 });
 
 const examAttemptSummarySchema = z.object({
-  id: z.string().min(1),
+  id: z.string().min(1).max(120),
   startedAtMs: z.number().int().nonnegative(),
   finishedAtMs: z.number().int().nonnegative(),
   language: z.enum(['fr', 'en']),
   mode: z.enum(['official_series', 'official_shuffled']),
-  seriesName: z.string().nullable(),
-  questionIds: z.array(z.string()),
+  seriesName: z.string().max(120).nullable(),
+  questionIds: z.array(z.string().min(1).max(64)).max(100),
   score: z.number().int().nonnegative(),
   totalQuestions: z.number().int().nonnegative(),
   passed: z.boolean(),
@@ -97,17 +97,25 @@ export const userProgressStateSchema = z.object({
     notificationsEnabled: z.boolean(),
     preferredTrainingLanguage: z.enum(['fr', 'en']),
   }),
-  questions: z.record(z.string(), questionProgressSchema),
-  questionPile: z.record(z.string(), srsEntrySchema),
-  flashcardPile: z.record(z.string(), srsEntrySchema),
+  questions: z
+    .record(z.string().max(64), questionProgressSchema)
+    .refine((r) => Object.keys(r).length <= 1000, 'Trop de questions.'),
+  questionPile: z
+    .record(z.string().max(64), srsEntrySchema)
+    .refine((r) => Object.keys(r).length <= 1000, 'Pile de questions trop grande.'),
+  flashcardPile: z
+    .record(z.string().max(64), srsEntrySchema)
+    .refine((r) => Object.keys(r).length <= 1000, 'Pile de flashcards trop grande.'),
   flashcardReviewedCount: z.number().int().nonnegative(),
-  dailyActivity: z.record(z.string(), dailyActivitySchema),
+  dailyActivity: z
+    .record(z.string().regex(/^\d{4}-\d{2}-\d{2}$/), dailyActivitySchema)
+    .refine((r) => Object.keys(r).length <= 2000, 'Historique journalier trop grand.'),
   streak: z.object({
     currentStreak: z.number().int().nonnegative(),
     longestStreak: z.number().int().nonnegative(),
     freezesAvailable: z.number().int().min(0).max(2),
     consecutiveValidatedForFreeze: z.number().int().min(0).max(7),
-    frozenDates: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)),
+    frozenDates: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).max(1000),
     lastEvaluatedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
   }),
   chapterGoldExamsPassed: z.object({
@@ -137,7 +145,7 @@ export const userProgressStateSchema = z.object({
     three_exams_streak: z.number().int().nullable(),
     goal_validated_offline: z.number().int().nullable(),
   }),
-  examHistory: z.array(examAttemptSummarySchema),
+  examHistory: z.array(examAttemptSummarySchema).max(500),
   bestDefiStreak: z.number().int().nonnegative(),
   pileClearedCount: z.number().int().nonnegative(),
 });

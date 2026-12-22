@@ -1,7 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { getSessionFromRequest } from '../_lib/auth.js';
+import { getAuthenticatedSession } from '../_lib/auth.js';
 import { getDb } from '../_lib/db.js';
+import { METHOD_NOT_ALLOWED, withErrors } from '../_lib/http.js';
 import { checkRateLimit, getClientIp } from '../_lib/rate-limit.js';
 
 const reportSchema = z.object({
@@ -11,15 +12,15 @@ const reportSchema = z.object({
   comment: z.string().max(500).optional().default(''),
 });
 
-export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method !== 'POST') {
-    res.status(405).json({ error: 'Method not allowed' });
+    res.status(405).json({ error: METHOD_NOT_ALLOWED });
     return;
   }
 
   const ipLimit = await checkRateLimit(`report:ip:${getClientIp(req)}`, 15, 60 * 60_000);
   if (!ipLimit.allowed) {
-    res.status(429).json({ error: 'Trop de signalements envoyés. Réessayez plus tard.' });
+    res.status(429).json({ error: 'Trop de signalements. Réessaie plus tard.' });
     return;
   }
 
@@ -29,7 +30,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  const session = getSessionFromRequest(req);
+  const session = await getAuthenticatedSession(req);
   const { questionId, language, reason, comment } = parsed.data;
   const sql = getDb();
 
@@ -40,3 +41,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   res.status(201).json({ ok: true });
 }
+
+export default withErrors(handler);

@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { getDb } from './db.js';
 
 export const SESSION_COOKIE_NAME = 'istqb_session';
 export const MAGIC_LINK_TTL_MS = 15 * 60_000; // 15 minutes
@@ -9,13 +10,15 @@ export interface SessionPayload {
   userId: string;
   email: string;
   exp: number;
+  /** Époque de session : incrémentée à la déconnexion pour révoquer tous les jetons émis avant. */
+  ep?: number;
 }
 
 function getSessionSecret(): string {
   const secret = process.env.SESSION_SECRET;
-  if (secret && secret.length >= 16) return secret;
+  if (secret && secret.length >= 32) return secret;
   if (process.env.NODE_ENV === 'production') {
-    throw new Error('SESSION_SECRET must be set (>= 16 chars) in production.');
+    throw new Error('SESSION_SECRET must be set (>= 32 chars) in production.');
   }
   return 'dev-only-insecure-secret-change-in-prod';
 }
@@ -65,6 +68,11 @@ export function verifySessionToken(token: string, nowMs = Date.now()): SessionPa
   }
 }
 
+/** Empreinte non réversible d'une adresse email (clés de limitation de débit : aucun email en clair en base). */
+export function hashEmail(email: string): string {
+  return crypto.createHmac('sha256', getSessionSecret()).update(`email:${email}`).digest('hex');
+}
+
 export function parseCookies(cookieHeader: string | undefined): Record<string, string> {
   if (!cookieHeader) return {};
   const result: Record<string, string> = {};
@@ -73,7 +81,11 @@ export function parseCookies(cookieHeader: string | undefined): Record<string, s
     if (idx <= 0) continue;
     const key = part.slice(0, idx).trim();
     const val = part.slice(idx + 1).trim();
-    result[key] = decodeURIComponent(val);
+    try {
+      result[key] = decodeURIComponent(val);
+    } catch {
+      result[key] = val;
+    }
   }
   return result;
 }
@@ -83,6 +95,19 @@ export function getSessionFromRequest(req: VercelRequest): SessionPayload | null
   const token = cookies[SESSION_COOKIE_NAME];
   if (!token) return null;
   return verifySessionToken(token);
+}
+
+/**
+ * Session valide ET utilisateur toujours présent en base
+ * (un compte supprimé sur un autre appareil ne reste pas « connecté »).
+ */
+export async function getAuthenticatedSession(req: VercelRequest): Promise<SessionPayload | null> {
+  const session = getSessionFromRequest(req);
+  if (!session) return null;
+  const rows = await getDb()`SELECT session_epoch FROM users WHERE id = ${session.userId}`;
+  const row = rows[0] as { session_epoch: number } | undefined;
+  if (!row || row.session_epoch !== (session.ep ?? 0)) return null;
+  return session;
 }
 
 export function setSessionCookie(res: VercelResponse, payload: Omit<SessionPayload, 'exp'>): void {

@@ -1,24 +1,34 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { generateMagicToken, MAGIC_LINK_TTL_MS } from '../_lib/auth.js';
+import { generateMagicToken, hashEmail, MAGIC_LINK_TTL_MS } from '../_lib/auth.js';
 import { getDb } from '../_lib/db.js';
 import { sendMagicLinkEmail } from '../_lib/email.js';
+import { METHOD_NOT_ALLOWED, TOO_MANY_REQUESTS, withErrors } from '../_lib/http.js';
 import { checkRateLimit, getClientIp } from '../_lib/rate-limit.js';
 
 const requestSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
 });
 
-export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+function getAppOrigin(): string {
+  const appUrl = process.env.APP_URL;
+  if (appUrl) return appUrl.replace(/\/$/, '');
+  if (process.env.NODE_ENV === 'production') {
+    // Jamais d'origine déduite de la requête : un lien piégé pourrait être envoyé à la victime.
+    throw new Error('APP_URL must be set in production.');
+  }
+  return 'http://localhost:5173';
+}
+
+async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method !== 'POST') {
-    res.status(405).json({ error: 'Method not allowed' });
+    res.status(405).json({ error: METHOD_NOT_ALLOWED });
     return;
   }
 
-  const ip = getClientIp(req);
-  const ipLimit = await checkRateLimit(`auth:ip:${ip}`, 10, 60 * 60_000);
+  const ipLimit = await checkRateLimit(`auth:ip:${getClientIp(req)}`, 10, 60 * 60_000);
   if (!ipLimit.allowed) {
-    res.status(429).json({ error: 'Trop de requêtes. Réessayez plus tard.' });
+    res.status(429).json({ error: TOO_MANY_REQUESTS });
     return;
   }
 
@@ -30,13 +40,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   const { email } = parsed.data;
 
-  // Strict cap: max 3 magic links per hour per email address
-  const emailLimit = await checkRateLimit(`auth:email:${email}`, 3, 60 * 60_000);
+  // Maximum 3 liens par heure et par adresse (clé hachée : aucun email en clair en base)
+  const emailLimit = await checkRateLimit(`auth:email:${hashEmail(email)}`, 3, 60 * 60_000);
   if (!emailLimit.allowed) {
-    res.status(429).json({ error: 'Limite de 3 liens par heure atteinte pour cette adresse.' });
+    res.status(429).json({ error: '3 liens par heure maximum. Réessaie plus tard.' });
     return;
   }
 
+  const origin = getAppOrigin();
   const { rawToken, tokenHash } = generateMagicToken();
   const expiresAt = new Date(Date.now() + MAGIC_LINK_TTL_MS);
 
@@ -46,12 +57,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     VALUES (${email}, ${tokenHash}, ${expiresAt.toISOString()})
   `;
 
-  const origin =
-    process.env.APP_URL ||
-    (req.headers.origin ? String(req.headers.origin) : 'http://localhost:5173');
-  const magicUrl = `${origin.replace(/\/$/, '')}/?magic_token=${encodeURIComponent(rawToken)}`;
+  const magicUrl = `${origin}/?magic_token=${encodeURIComponent(rawToken)}`;
 
-  await sendMagicLinkEmail({ to: email, magicUrl });
+  try {
+    await sendMagicLinkEmail({ to: email, magicUrl });
+  } catch (err) {
+    await sql`DELETE FROM magic_link_tokens WHERE token_hash = ${tokenHash}`;
+    console.error(`[api] envoi du lien magique impossible : ${err instanceof Error ? err.message.slice(0, 120) : 'erreur'}`);
+    res.status(502).json({ error: 'Envoi impossible. Réessaie dans un instant.' });
+    return;
+  }
 
-  res.status(200).json({ ok: true, message: 'Lien de connexion envoyé (valable 15 minutes).' });
+  res.status(200).json({ ok: true, message: 'Lien envoyé. Il expire dans 15 min.' });
 }
+
+export default withErrors(handler);

@@ -48,7 +48,6 @@ const SECRET_BADGE_META: Array<{ id: SecretBadgeId; label: string; hint: string 
   { id: 'streak_100', label: 'Série 100 jours', hint: '100 jours validés d\'affilée' },
   { id: 'perfect_session', label: 'Sans-faute', hint: '100 % sur une session' },
   { id: 'first_exam_passed', label: 'Premier blanc réussi', hint: 'Réussir un examen blanc' },
-  { id: 'exam_passed_en', label: 'Blanc en anglais', hint: 'Réussir un examen en EN' },
   { id: 'three_exams_streak', label: 'Triplé d\'examens', hint: '3 examens réussis de suite' },
   { id: 'goal_validated_offline', label: 'Hors ligne', hint: 'Objectif validé en mode avion' },
 ];

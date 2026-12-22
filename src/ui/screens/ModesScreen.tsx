@@ -126,7 +126,7 @@ export const ModesScreen: React.FC<ModesScreenProps> = ({
               <div className="flex flex-col items-start">
                 <span className="font-bold text-[14px]">Examen blanc</span>
                 <span className="font-label text-[10px] text-[var(--on-surface-variant)]">
-                  FR 60 min ou EN 75 min · 40 Q
+                  75 min · 40 Q
                 </span>
               </div>
             </div>
